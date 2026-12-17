@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Plan | Hub Paid Media</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ke.css">
+<style>
+.ldi{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 24px}
+.ldt{font-family:'Bitroad',sans-serif;font-size:24px;line-height:1.1}
+</style>
+</head>
+<body>
+<main class="ke-wrap">
+  <div class="banner">VISTA PREVIA · El plan de noviembre viene del prototipo, ya sin Famusic. En el sitio real se lee en vivo de la database general.</div>
+  <div class="ke-pg-header"><div><div class="ke-eyebrow">Planificación · Paid Media</div><h1 class="ke-pg-title">MEDIA PLAN<br><span id="title"></span></h1><div class="ke-pg-sub">Plan de cada cuenta leído de la planilla database general, la misma que alimenta el KB Status.</div></div>
+    <div class="ke-pg-stat"><div class="ke-pg-stat-val" id="stat"></div><div class="ke-pg-stat-lbl">cuentas con plan cargado</div></div></div>
+  <div class="ke-block"><div class="ke-block-top"></div><div class="ldi"><div><div class="ke-kl" style="margin-bottom:6px">Carga de database</div><div class="ldt">Cargá el plan del mes en la planilla</div><div class="ke-pg-sub" style="max-width:560px;margin-top:4px">Inversión Meta y Google, objetivo de facturación, órdenes y ACOS límite de cada cuenta. Lo que cargues ahí se refleja en esta página.</div></div><a class="btn" id="open" target="_blank" rel="noopener">Abrir planilla ↗</a></div></div>
+  <div class="mtabs" id="months" role="group" aria-label="Mes" style="margin-top:20px"></div>
+  <div id="content"></div>
+</main>
+<script src="js/data-raw.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  const K = KE; K.chrome('mediaplan.html');
+  const $ = (id) => document.getElementById(id);
+  $('open').href = K.DATABASE_URL;
+  const today = K.todayISO();
+  const keys = Object.keys(K.MONTHS).sort();
+  const withPlan = Object.keys(KE_RAW.plan).sort();
+  const st = { month: withPlan[withPlan.length - 1] };
+  const ST = { ok: ['Cargado', 'ke-c-ok'], noobj: ['Sin objetivo', 'ke-c-warn'], miss: ['No está en la planilla', 'ke-c-danger'] };
+  const cell = (v, f) => v === null || v === undefined ? '<td class="n num e">—</td>' : '<td class="n num">' + f(v) + '</td>';
+
+  function render() {
+    const mk = st.month, p = K.plan(mk);
+    $('title').textContent = K.monthLabel(mk).toUpperCase();
+    $('months').innerHTML = keys.map((k) => '<button class="mt' + (k === mk ? ' on' : '') + '" aria-pressed="' + (k === mk) + '" data-m="' + k + '">' + K.monthLabel(k) + '</button>').join('');
+    if (!p) {
+      $('stat').textContent = '— / ' + K.ACCOUNTS.length;
+      const due = K.shiftMonth(mk, -1) + '-25';
+      $('content').innerHTML = '<div class="ke-block"><div class="ke-block-top"></div><div class="empty">El plan de ' + K.monthName(mk) + ' todavía no está en la planilla (su envío vencía el ' + K.fmtDM(due) + '). Cuando se cargue, aparece acá.</div></div>';
+      return;
+    }
+    $('stat').textContent = p.count.ok + ' / ' + K.ACCOUNTS.length;
+    const rows = p.rows.slice().sort((a, b) => ({ ok: 0, noobj: 1, miss: 2 }[a.st] - { ok: 0, noobj: 1, miss: 2 }[b.st]) || a.est.localeCompare(b.est) || a.n.localeCompare(b.n));
+    const issues = [];
+    p.rows.filter((r) => r.st === 'noobj').forEach((r) => issues.push(r.n + ' tiene solo el ACOS cargado, sin inversión ni objetivo.'));
+    const miss = p.rows.filter((r) => r.st === 'miss').map((r) => r.n);
+    if (miss.length) issues.push(miss.join(', ') + (miss.length === 1 ? ' no tiene' : ' no tienen') + ' fila de ' + K.monthName(mk) + '.');
+    p.rows.filter((r) => r.st === 'ok' && r.goog === null).forEach((r) => issues.push(r.n + ' no tiene inversión en Google.'));
+    $('content').innerHTML =
+      '<div class="ke-grid-auto">' +
+      '<div class="ke-kc"><div class="ke-kl">Inversión Meta</div><div class="ke-kv">' + K.money(p.meta) + '</div><div class="ke-ks">suma del plan de ' + K.monthName(mk) + '</div></div>' +
+      '<div class="ke-kc"><div class="ke-kl">Inversión Google</div><div class="ke-kv">' + K.money(p.goog) + '</div><div class="ke-ks">suma del plan de ' + K.monthName(mk) + '</div></div>' +
+      '<div class="ke-kc"><div class="ke-kl">Objetivo de facturación</div><div class="ke-kv">' + K.money(p.fact) + '</div><div class="ke-ks">suma de las cuentas con plan</div></div>' +
+      '<div class="ke-kc ' + (p.count.noobj + p.count.miss ? 'o' : 'g') + '"><div class="ke-kl">Sin cargar</div><div class="ke-kv ' + (p.count.noobj + p.count.miss ? 'o' : 'g') + '">' + (p.count.noobj + p.count.miss) + '</div><div class="ke-ks">' + p.count.noobj + ' sin objetivo · ' + p.count.miss + ' sin fila en la planilla</div></div></div>' +
+      '<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Plan por cuenta</span><span class="ke-sec-pill">' + K.monthLabel(mk) + '</span></div>' +
+      '<div class="ke-block scroll"><div class="ke-block-top"></div><table class="ke-t" style="min-width:900px"><thead><tr><th>Cuenta</th><th>Estrategia</th><th class="n">Inv. Meta</th><th class="n">Inv. Google</th><th class="n">Obj. facturación</th><th class="n">Órdenes</th><th class="n">ACOS límite</th><th>Estado</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td style="font-weight:600">' + K.esc(r.n) + '</td><td class="mu">' + r.est + '</td>' + cell(r.meta, K.money) + cell(r.goog, K.money) + cell(r.fact, K.money) + cell(r.ord, String) + cell(r.acos, (v) => K.fm(v, v % 1 ? 1 : 0) + '%') +
+        '<td><span class="ke-chip ' + ST[r.st][1] + '">' + ST[r.st][0] + '</span></td></tr>').join('') +
+      '</tbody><tfoot><tr><td>Total</td><td></td><td class="n">' + K.money(p.meta) + '</td><td class="n">' + K.money(p.goog) + '</td><td class="n">' + K.money(p.fact) + '</td><td></td><td></td><td></td></tr></tfoot></table></div>' +
+      (issues.length ? '<div class="ke-alert"><b>Para revisar en la planilla</b> (calculado al leerla):<ul>' + issues.map((x) => '<li>' + K.esc(x) + '</li>').join('') + '</ul></div>' : '');
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) { st.month = b.dataset.m; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

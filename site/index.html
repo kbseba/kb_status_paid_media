@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Paid Media | Krab-e</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ke.css">
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--ke-card);border:1px solid var(--ke-border);border-radius:14px;padding:22px 24px;text-decoration:none;color:var(--ke-text);position:relative;overflow:hidden;min-height:220px}
+.tile::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.tile:hover{border-color:rgba(255,112,10,.45);color:var(--ke-text)}
+.tk{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-orange)}
+.tt{font-family:'Bitroad',sans-serif;font-size:26px;line-height:1.05}
+.td{font-size:13px;color:var(--ke-muted);flex:1}
+.ts{font-size:12px;border-top:1px solid var(--ke-border);padding-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ta{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ke-orange);display:flex;justify-content:space-between}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ke-card);border:1px solid var(--ke-border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ke-text);font-size:13px;font-weight:600}
+.lk:hover{border-color:rgba(255,112,10,.45);color:var(--ke-text)}.lk small{display:block;color:var(--ke-muted);font-size:11px;font-weight:400}
+</style>
+</head>
+<body>
+<main class="ke-wrap">
+  <div class="banner">VISTA PREVIA · Cuentas, tiers, horas y media plan vienen del prototipo (noviembre y diciembre 2026), ya sin Famusic. Los tildes y el clima se guardan solo en este navegador.</div>
+  <div class="ke-eyebrow">Hub Paid Media</div>
+  <h1 class="ke-pg-title">Bienvenido,<br><span id="who"></span></h1>
+  <div class="ke-pg-sub">Un solo acceso para el Gantt, el Media Plan, el clima del equipo y el KB Status de Paid Media.</div>
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label" id="period"></span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Accesos del equipo</span></div>
+  <div class="links"><a class="lk" id="db" target="_blank" rel="noopener"><span>Database general<small>Objetivos de inversión, facturación y ACOS</small></span><span aria-hidden="true">↗</span></a></div>
+</main>
+<script src="js/data-raw.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  const K = KE; K.chrome('index.html');
+  const today = K.todayISO();
+  const keys = Object.keys(K.MONTHS).sort();
+  const cur = K.MONTHS[K.monthKey(today)] ? K.monthKey(today) : keys[keys.length - 1];
+  document.getElementById('who').textContent = K.SESSION.name;
+  document.getElementById('period').textContent = 'Paid Media · ' + K.monthLabel(cur);
+  document.getElementById('db').href = K.DATABASE_URL;
+
+  const g = K.gantt(cur, today);
+  const planKeys = Object.keys(KE_RAW.plan).sort(), pmk = planKeys[planKeys.length - 1], p = K.plan(pmk);
+  const closed = keys.filter((k) => K.MONTHS[k].closed).pop();
+  const hc = K.hoursMonth(closed), hp = K.hoursMonth(cur);
+  const capCur = K.sum(K.PEOPLE, (x) => hp.cap[x]);
+  const short = (mk) => K.monthName(mk).slice(0, 3);
+  const chip = (t, c) => '<span class="ke-chip ' + c + '">' + t + '</span>';
+
+  const tiles = [
+    { href: 'gantt.html', k: 'Cronograma', t: 'Gantt Mensual', d: 'Carga de KB Status, reportes al cliente, envío de media plan y pedido de piezas, con fecha exacta y tilde por cuenta.',
+      s: K.monthLabel(cur) + ' · 4 hitos · ' + (g.late ? chip(g.late + (g.late === 1 ? ' atrasado' : ' atrasados'), 'ke-c-danger') : chip('al día', 'ke-c-ok')) },
+    { href: K.KB_STATUS_URL, ext: true, k: 'Salud del área', t: 'KB Status', d: 'Facturación, inversión Meta y Google, ACOS/ROAS y estado por cuenta. Lo mantiene el equipo de datos.',
+      s: 'Se abre en el sitio del equipo de datos' },
+    { href: 'mediaplan.html', k: 'Planificación', t: 'Media Plan', d: 'Inversión Meta y Google, objetivo de facturación y ACOS límite de cada cuenta, leídos de la planilla database general.',
+      s: short(pmk) + ': ' + p.count.ok + ' con plan · ' + p.count.noobj + ' sin objetivo · ' + (p.count.miss ? chip(p.count.miss + ' sin cargar', 'ke-c-warn') : '0 sin cargar') },
+    { href: 'equipo.html', k: 'Equipo', t: 'Clima del equipo', d: 'Semáforo personal y laboral por persona, cuentas a cargo por tier y horas internas, externas y operativas.',
+      s: 'Horas ' + short(closed) + ' ' + K.fm(hc.T, 0) + ' / ' + K.fm(K.OBJ_HOURS, 0) + (cur !== closed ? ' · ' + short(cur) + ' ' + Math.round(hp.T / capCur * 100) + '% agendado' : '') }
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map((x) =>
+    '<a class="tile" href="' + x.href + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '><div class="tk">' + x.k + '</div><div class="tt">' + x.t + '</div><div class="td">' + x.d + '</div><div class="ts">' + x.s + '</div><div class="ta"><span>Abrir</span><span aria-hidden="true">' + (x.ext ? '↗' : '→') + '</span></div></a>').join('');
+})();
+</script>
+</body>
+</html>

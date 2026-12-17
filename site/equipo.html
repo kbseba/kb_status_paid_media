@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima del equipo | Hub Paid Media</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ke.css">
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:14px;padding:16px 18px}
+.pc.me{border-color:rgba(255,112,10,.45)}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pn{font-size:16px;font-weight:700}.pm{font-size:11px;color:var(--ke-muted);margin-bottom:12px}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a3a;flex-shrink:0;display:inline-block}
+.dot.g{background:var(--ke-green)}.dot.a{background:var(--ke-warn)}.dot.r{background:#e8745a}
+.rt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.rl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ke-muted)}
+.rb{display:flex;gap:5px}
+.nb{width:30px;height:30px;border-radius:8px;border:1px solid rgba(230,230,230,.1);background:#262626;color:var(--ke-muted);font-size:12px;font-weight:700;padding:0}
+.nb:hover{border-color:var(--ke-orange)}
+.nb.g5{background:var(--ke-green);border-color:var(--ke-green);color:#191919}.nb.g4{background:#8bd45e;border-color:#8bd45e;color:#191919}
+.nb.a3{background:var(--ke-warn);border-color:var(--ke-warn);color:#191919}.nb.r2{background:#e8745a;border-color:#e8745a;color:#191919}.nb.r1{background:#e05a3a;border-color:#e05a3a;color:#191919}
+.rg{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid rgba(230,230,230,.15);background:transparent;color:var(--ke-muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.rg:disabled{cursor:default}
+.rg.on{background:var(--ke-orange);border-color:var(--ke-orange);color:#191919}
+.ro{font-size:11px;color:var(--ke-muted);padding:8px 0 2px;font-style:italic}
+.bar{height:24px;border-radius:7px;background:#262626;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--ke-warn)}.bar i.cg{background:var(--ke-green)}.bar i.cr{background:#e8745a}.bar i.over{background:var(--ke-bad)}.bar i.hrs{background:rgba(255,112,10,.75)}
+.bar span{position:absolute;left:10px;top:0;line-height:24px;font-size:11px;font-weight:700;color:#191919;text-shadow:0 0 6px rgba(255,255,255,.25)}
+.bar.empty span{color:var(--ke-text);text-shadow:none}
+.refs{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:12px;color:var(--ke-muted)}
+.refs span{display:inline-flex;align-items:center;gap:8px}
+.pdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+@media (max-width:760px){.pdg{grid-template-columns:1fr}}
+.pdh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px;gap:10px;flex-wrap:wrap}
+.pdn{font-family:'Bitroad',sans-serif;font-size:26px}
+.pds{padding:0 20px;font-size:12px;color:var(--ke-muted)}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px 0}
+.pdf{display:flex;gap:16px;padding:10px 20px 0;flex-wrap:wrap;align-items:center}
+.fld{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ke-muted)}
+.fld input{width:64px;background:#262626;border:1px solid rgba(230,230,230,.15);border-radius:8px;color:var(--ke-text);font-family:inherit;font-size:14px;padding:5px 8px;text-align:right}
+.bars{padding:12px 20px 14px}
+.es{background:transparent;border:1px solid rgba(230,230,230,.15);border-radius:6px;color:var(--ke-muted);font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;min-width:44px}
+.es.ok{color:var(--ke-green);border-color:rgba(77,204,128,.4);background:rgba(77,204,128,.08)}.es.wa{color:var(--ke-warn);border-color:rgba(255,216,138,.4);background:rgba(255,216,138,.08)}.es.ru{color:var(--ke-bad);border-color:rgba(224,90,58,.5);background:rgba(224,90,58,.1)}
+</style>
+</head>
+<body>
+<main class="ke-wrap">
+  <div class="banner">VISTA PREVIA · Horas de noviembre (cerrado) y diciembre (parcial) vienen del prototipo, ya sin Famusic. El clima se guarda solo en este navegador; en el sitio real cada persona registra el suyo con su cuenta de Google.</div>
+  <div class="ke-pg-header"><div><div class="ke-eyebrow">Equipo · Paid Media</div><h1 class="ke-pg-title">CLIMA<br><span>DEL EQUIPO</span></h1><div class="ke-pg-sub">Cómo está cada persona, qué cuentas maneja y cuántas horas le dedica a cada una, cada indicador contra su meta.</div></div>
+    <div class="ke-pg-stat"><div class="ke-pg-stat-val" id="climaTop"></div><div class="ke-pg-stat-lbl">clima general del área</div></div></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Tablero operativo · Paid Media</span><span class="ke-sec-pill">Noviembre 2026 · mes cerrado</span></div>
+  <div class="ke-grid-auto">
+    <div class="ke-kc o"><div class="ke-kl">Volumen · cuentas</div><div class="ke-kv o">25,0</div><div class="ke-ks">objetivo 28 · <span class="ke-chip ke-c-warn">89,3% · Warning</span></div><div class="ke-ks vs">vs oct: 26,0 · 100%</div></div>
+    <div class="ke-kc o"><div class="ke-kl">Ticket promedio</div><div class="ke-kv o" style="font-size:28px">$1.371.509</div><div class="ke-ks">objetivo $1.485.161 · <span class="ke-chip ke-c-warn">92,3% · Warning</span></div><div class="ke-ks vs">vs oct: $1.310.777 · 90,0%</div></div>
+    <div class="ke-kc r"><div class="ke-kl">Eficiencia por recurso</div><div class="ke-kv r">4,7</div><div class="ke-ks">objetivo 6,5 · <span class="ke-chip ke-c-danger">72,6% · Fuera de objetivo</span></div><div class="ke-ks vs">vs oct: 4,91 · 75,5%</div></div>
+    <div class="ke-kc r"><div class="ke-kl">Tasa de churn</div><div class="ke-kv r">4,0%</div><div class="ke-ks">objetivo 4% · <span class="ke-chip ke-c-danger">100% · Fuera de objetivo</span></div><div class="ke-ks vs">vs oct: 8,00% · 200%</div></div>
+  </div>
+  <div class="ke-pg-sub sm">Fuente: Tablero Operativo Krab-e 2026, solo Paid Media (archivo Excel, editado el 12/11). Los estados son los del tablero. Para leerlo automático hay que convertirlo a Google Sheets.</div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Horas del equipo</span><span class="ke-sec-pill" id="hSub"></span></div>
+  <div class="mtabs" id="months" role="group" aria-label="Mes"></div>
+  <div class="ke-grid-auto" id="hk"></div>
+  <div id="hNote"></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Clima del área</span><span class="ke-sec-pill">Últimos 30 días</span></div>
+  <div class="ke-grid-auto" id="ca"></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Semáforo por persona</span><span class="ke-sec-pill">Cada uno registra su clima · 1 a 5</span></div>
+  <div class="team" id="cards"></div>
+  <div class="refs"><b style="font-size:10px;letter-spacing:.16em;text-transform:uppercase">Referencias</b>
+    <span><i class="dot g"></i>Verde · desde 3,5</span><span><i class="dot a"></i>Ámbar · más de 2,5</span><span><i class="dot r"></i>Rojo · hasta 2,5</span><span><i class="dot"></i>Sin registros</span><span>1 = muy mal · 5 = muy bien · promedio de los últimos 30 días</span></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Cuentas y horas por analista</span><span class="ke-sec-pill" id="pSub"></span></div>
+  <div class="pdg" id="persons"></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Estado de cada cuenta</span></div>
+  <div class="ke-block scroll"><div class="ke-block-top"></div><table class="ke-t" id="accts" style="min-width:900px"></table></div>
+  <div class="refs"><b style="font-size:10px;letter-spacing:.16em;text-transform:uppercase">Referencias</b><span><span class="ke-chip ke-c-ok">OK</span>al día</span><span><span class="ke-chip ke-c-warn">WA</span>warning</span><span><span class="ke-chip ke-c-danger">RU</span>retención urgente</span><span>clic en el estado para cambiarlo</span></div>
+</main>
+<script src="js/data-raw.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  const K = KE; K.chrome('equipo.html');
+  const $ = (id) => document.getElementById(id);
+  const today = K.todayISO(), keys = Object.keys(K.MONTHS).sort();
+  const st = { month: keys.filter((k) => K.MONTHS[k].closed).pop(), cur: { p: null, l: null }, ded: {}, est: {} };
+  K.PEOPLE.forEach((p) => { st.ded[p] = 1; });
+  const fm = K.fm, short = (mk) => K.monthName(mk).slice(0, 3);
+  const chipFor = (r) => r >= 0.95 && r <= 1.05 ? 'ke-c-ok' : r >= 0.85 && r <= 1.15 ? 'ke-c-warn' : 'ke-c-danger';
+  const kc = (c) => c === 'ke-c-ok' ? 'g' : c === 'ke-c-danger' ? 'r' : 'o';
+  const pct = (x, T) => fm(x / T * 100) + '%';
+
+  function hoursBlock() {
+    const mk = st.month, H = K.hoursMonth(mk), T = H.T, t = H.tot;
+    $('months').innerHTML = keys.map((k) => '<button class="mt' + (k === mk ? ' on' : '') + '" aria-pressed="' + (k === mk) + '" data-m="' + k + '">' + K.monthLabel(k) + (K.MONTHS[k].closed ? ' · cerrado' : ' · parcial') + '</button>').join('');
+    // Comparación contra el mes anterior cerrado
+    const prevKey = keys.filter((k) => k < mk && K.MONTHS[k].closed).pop();
+    const prev = prevKey ? K.hoursMonth(prevKey).tot : K.HOURS_OCT, prevName = prevKey ? short(prevKey) : 'oct';
+    const pT = prev.i + prev.e + prev.o;
+    const ri = t.i / T / 0.15, re = t.e / T / 0.15;
+    let cards, note = '';
+    if (H.cfg.closed) {
+      $('hSub').textContent = K.monthLabel(mk) + ' · cerrado';
+      const rh = T / K.OBJ_HOURS, idle = Math.max(0, 1 - rh) * 100, pIdle = Math.max(0, 1 - pT / K.OBJ_HOURS) * 100;
+      const capDed = K.sum(K.PEOPLE, (p) => K.FULL_MONTH_CAP * st.ded[p]);
+      const idleChip = idle >= 8 && idle <= 12 ? 'ke-c-ok' : 'ke-c-warn';
+      const inds = [chipFor(rh), chipFor(ri), idleChip, chipFor(re)], okN = inds.filter((c) => c === 'ke-c-ok').length;
+      cards = [
+        { k: chipFor(rh), l: 'Horas ' + K.monthName(mk), v: fm(T, 0), s1: 'objetivo ' + fm(K.OBJ_HOURS) + ' · ', ch: fm(rh * 100) + '% del objetivo', s2: 'capacidad con dedicaciones: ' + fm(capDed, 0) + ' hs', vs: 'vs ' + prevName + ': ' + fm(pT, 0) + ' hs' },
+        { k: chipFor(ri), l: 'Reuniones internas', v: pct(t.i, T), s1: 'meta 15% · ', ch: fm(ri * 100) + '% de la meta', s2: fm(t.i, 1) + ' hs del total', vs: 'vs ' + prevName + ': ' + pct(prev.i, pT) },
+        { k: idleChip, l: 'Capacidad ociosa', v: fm(idle) + '%', s1: 'meta 8% a 12% · ', ch: idle < 8 ? fm(8 - idle) + ' pts bajo el rango' : idle > 12 ? fm(idle - 12) + ' pts sobre el rango' : 'en rango', s2: '1 − horas / objetivo', vs: 'vs ' + prevName + ': ' + fm(pIdle) + '%' },
+        { k: chipFor(re), l: 'Reuniones externas', v: pct(t.e, T), s1: 'meta 15% · ', ch: fm(Math.abs(t.e / T * 100 - 15)) + ' pts ' + (t.e / T > 0.15 ? 'sobre' : 'bajo') + ' la meta', s2: fm(t.e, 1) + ' hs · operativas ' + pct(t.o, T), vs: 'vs ' + prevName + ': ' + pct(prev.e, pT) },
+        { k: okN >= 3 ? 'ke-c-ok' : 'ke-c-warn', l: 'Estado del área', v: okN >= 3 ? 'OK' : 'WARNING', s1: okN + ' de 4 en meta · ', ch: 'regla provisoria', chCls: 'ke-c-neutral', s2: 'OK si 3 de 4 indicadores están en meta', vs: '' }
+      ];
+      note = '<div class="ke-alert"><b>A definir:</b> «Horas» está en meta entre 95% y 105% del objetivo, y «Capacidad ociosa» entre 8% y 12%, o sea, con horas entre 88% y 92%. Los dos no pueden estar en meta a la vez, así que el estado del área nunca llega a 4 de 4. Además, 6 personas con dedicación 1 suman ' + fm(capDed, 0) + ' hs de capacidad contra un objetivo de ' + fm(K.OBJ_HOURS) + '.</div>';
+    } else {
+      $('hSub').textContent = K.monthLabel(mk) + ' · parcial, hasta el ' + K.fmtDM(H.cfg.cutoff);
+      const cap = K.sum(K.PEOPLE, (p) => H.cap[p] * st.ded[p]), rc = T / cap;
+      const low = K.PEOPLE.filter((p) => H.cap[p] && H.per[p].t / (H.cap[p] * st.ded[p]) < 0.5);
+      cards = [
+        { k: rc >= 0.85 ? 'ke-c-ok' : 'ke-c-warn', l: 'Horas agendadas', v: fm(T, 0), s1: 'capacidad ' + fm(cap, 0) + ' · ', ch: fm(rc * 100) + '% agendado', s2: '8 hs × días hábiles, sin feriados', vs: 'vs ' + prevName + ': ' + fm(pT, 0) + ' hs (mes completo)' },
+        { k: chipFor(ri), l: 'Reuniones internas', v: pct(t.i, T), s1: 'meta 15% · ', ch: fm(ri * 100) + '% de la meta', s2: fm(t.i, 1) + ' hs del total', vs: 'vs ' + prevName + ': ' + pct(prev.i, pT) },
+        { k: chipFor(re), l: 'Reuniones externas', v: pct(t.e, T), s1: 'meta 15% · ', ch: fm(Math.abs(t.e / T * 100 - 15)) + ' pts ' + (t.e / T > 0.15 ? 'sobre' : 'bajo') + ' la meta', s2: fm(t.e, 1) + ' hs', vs: 'vs ' + prevName + ': ' + pct(prev.e, pT) },
+        { k: 'ke-c-neutral', l: 'Operativas', v: pct(t.o, T), s1: 'del tiempo agendado · ', ch: fm(t.o, 1) + ' hs', chCls: 'ke-c-neutral', s2: 'bloques CO de los calendarios', vs: 'vs ' + prevName + ': ' + pct(prev.o, pT) },
+        { k: 'ke-c-neutral', l: 'Estado del área', v: 'PARCIAL', s1: '', ch: 'mes en curso', chCls: 'ke-c-neutral', s2: low.length ? 'calendarios casi vacíos: ' + low.join(', ') : 'todos los calendarios con datos', vs: '' }
+      ];
+      note = low.length ? '<div class="ke-alert"><b>Cobertura baja:</b> ' + low.map((p) => p + ' ' + Math.round(H.per[p].t / (H.cap[p] * st.ded[p]) * 100) + '%').join(' · ') + ' de su capacidad está en el calendario. Lo que no está agendado no se cuenta: revisar antes de sacar conclusiones.</div>' : '';
+    }
+    $('hk').innerHTML = cards.map((c) => '<div class="ke-kc ' + kc(c.k) + '"><div class="ke-kl">' + c.l + '</div><div class="ke-kv ' + (kc(c.k) === 'g' ? 'g' : kc(c.k) === 'r' ? 'r' : 'o') + '">' + c.v + '</div><div class="ke-ks">' + c.s1 + '<span class="ke-chip ' + (c.chCls || c.k) + '">' + c.ch + '</span></div><div class="ke-ks">' + c.s2 + '</div>' + (c.vs ? '<div class="ke-ks vs">' + c.vs + '</div>' : '') + '</div>').join('');
+    $('hNote').innerHTML = note;
+    return H;
+  }
+
+  function climaBlock() {
+    const since = new Date(new Date(today + 'T12:00:00Z').getTime() - 30 * 864e5).toISOString().slice(0, 10);
+    const recs = K.readClima().filter((r) => r.fecha >= since);
+    const mean = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+    const aP = mean(recs.map((r) => r.p)), aL = mean(recs.map((r) => r.l)), aA = aP === null ? null : (aP + aL) / 2, lvA = K.level(aA);
+    const who = K.PEOPLE.filter((p) => recs.some((r) => r.persona === p)).length;
+    $('climaTop').textContent = aA === null ? '—' : fm(aA) + ' / 5';
+    $('ca').innerHTML =
+      '<div class="ke-kc ' + (lvA.dot === 'g' ? 'g' : lvA.dot === 'r' ? 'r' : lvA.dot === 'a' ? 'o' : 'n') + '"><div class="ke-kl">Clima general</div><div class="ke-kv w">' + (aA === null ? '—' : fm(aA)) + '</div><div class="ke-ks"><span class="dot ' + lvA.dot + '" style="vertical-align:middle;margin-right:6px"></span>' + (aA === null ? 'sin registros' : lvA.label) + '</div></div>' +
+      '<div class="ke-kc"><div class="ke-kl">Personal</div><div class="ke-kv">' + (aP === null ? '—' : fm(aP)) + '</div><div class="ke-ks">promedio del área</div></div>' +
+      '<div class="ke-kc"><div class="ke-kl">Laboral</div><div class="ke-kv">' + (aL === null ? '—' : fm(aL)) + '</div><div class="ke-ks">promedio del área</div></div>' +
+      '<div class="ke-kc"><div class="ke-kl">Registros</div><div class="ke-kv">' + recs.length + '</div><div class="ke-ks">' + who + ' de ' + K.PEOPLE.length + ' personas registraron</div></div>';
+    const btnCls = (n) => n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'a3' : n === 2 ? 'r2' : 'r1';
+    $('cards').innerHTML = K.PEOPLE.map((p) => {
+      const mine = recs.filter((r) => r.persona === p), me = p === K.SESSION.person;
+      const mp = mean(mine.map((r) => r.p)), ml = mean(mine.map((r) => r.l)), avg = mp === null ? null : (mp + ml) / 2, lv = K.level(avg);
+      const ld = K.load(p);
+      const row = (key, label) => '<div class="rt"><div class="rl">' + label + '</div><div class="rb">' + [1, 2, 3, 4, 5].map((n) => { const on = st.cur[key] === n; return '<button class="nb' + (on ? ' ' + btnCls(n) : '') + '" data-k="' + key + '" data-n="' + n + '" aria-pressed="' + on + '" aria-label="' + label + ' ' + n + ' de 5">' + n + '</button>'; }).join('') + '</div></div>';
+      const ready = st.cur.p && st.cur.l;
+      return '<div class="pc' + (me ? ' me' : '') + '"><div class="ph"><div class="pn">' + p + (me ? ' <span class="ke-chip ke-c-accent" style="margin-left:6px">vos</span>' : '') + '</div><div class="dot ' + lv.dot + '" role="img" aria-label="' + lv.label + '"></div></div>' +
+        '<div class="pm">' + ld.accounts.length + (ld.accounts.length === 1 ? ' cuenta' : ' cuentas') + '</div>' +
+        (me ? row('p', 'Personal') + row('l', 'Laboral') + '<button class="rg' + (ready ? ' on' : '') + '" id="reg"' + (ready ? '' : ' disabled') + '>Registrar mi clima</button>'
+            : '<div class="ro">Solo ' + p + ' registra su clima.</div>') +
+        '<div class="bar' + (avg === null ? ' empty' : '') + '" style="margin-top:12px"><i class="' + lv.bar + '" style="width:' + (avg === null ? 0 : avg / 5 * 100) + '%"></i><span>' + (avg === null ? 'sin registros todavía' : 'promedio ' + fm(avg) + ' / 5') + '</span></div>' +
+        '<div class="pm" style="margin:6px 0 0">' + (avg === null ? 'Personal – · Laboral –' : 'Personal ' + fm(mp) + ' · Laboral ' + fm(ml) + ' · ' + mine.length + (mine.length === 1 ? ' registro' : ' registros')) + '</div></div>';
+    }).join('');
+  }
+
+  function personsBlock(H) {
+    $('pSub').textContent = K.monthLabel(st.month) + ' · peso por tier: 0 = 2 · 1 y 2 = 1 · 3 = 0,5';
+    const inPortfolio = (c) => K.ACCOUNTS.some((a) => a.n === c);
+    $('persons').innerHTML = K.PEOPLE.map((p) => {
+      const ld = K.load(p), P = H.per[p], cap = H.cap[p] * st.ded[p], hp = cap > 0 ? P.t / cap : null;
+      const rows = P.rows.slice().sort((a, b) => (b.i + b.e + b.o) - (a.i + a.e + a.o)).map((r) => {
+        const acc = K.ACCOUNTS.find((a) => a.n === r.c), roles = acc ? [acc.est === p ? 'Estrategia' : null, acc.imp === p ? 'Implementación' : null].filter(Boolean) : [];
+        const out = r.c !== 'Krab-e (interno)' && !inPortfolio(r.c);
+        return '<tr><td>' + K.esc(r.c) + (out ? ' <span class="ke-chip ke-c-neutral">fuera de cartera</span>' : '') + '</td><td class="mu">' + (roles.join(' + ') || '—') + '</td><td>' + (acc ? acc.tier : '—') + '</td><td class="n">' + fm(r.i, 2) + '</td><td class="n">' + fm(r.e, 2) + '</td><td class="n">' + fm(r.o, 2) + '</td><td class="n">' + fm(r.i + r.e + r.o, 2) + '</td></tr>';
+      }).join('');
+      return '<div class="ke-block"><div class="ke-block-top"></div><div class="pdh"><div class="pdn">' + p + '</div><span class="ke-chip ke-c-accent">' + ld.accounts.length + (ld.accounts.length === 1 ? ' cuenta' : ' cuentas') + '</span></div>' +
+        '<div class="pds">Carga estrategia ' + fm(ld.est) + ' · implementación ' + fm(ld.imp) + (ld.both ? ' · ' + ld.both + ' con los dos roles' : '') + '</div>' +
+        '<div class="tiers">' + ld.tiers.map((n, i) => '<span class="ke-chip ' + (n ? 'ke-c-accent' : 'ke-c-neutral') + '">Tier ' + i + ': ' + n + '</span>').join('') + '</div>' +
+        '<div class="pdf"><label class="fld">Dedicación <input type="number" min="0" max="1" step="0.1" value="' + st.ded[p] + '" data-ded="' + p + '"></label></div>' +
+        '<div class="bars"><div class="bar"><i class="hrs' + (hp > 1 ? ' over' : '') + '" style="width:' + (hp === null ? 0 : Math.min(100, hp * 100)) + '%"></i><span>' + (hp === null ? 'sin dedicación' : 'horas ' + fm(P.t) + ' / ' + fm(cap, 0) + ' · ' + Math.round(hp * 100) + '%') + '</span></div></div>' +
+        '<div class="scroll"><table class="ke-t" style="min-width:560px"><thead><tr><th>Cliente</th><th>Rol</th><th>Tier</th><th class="n">Int.</th><th class="n">Ext.</th><th class="n">Oper.</th><th class="n">Total</th></tr></thead><tbody>' + rows + '</tbody>' +
+        '<tfoot><tr><td>Total</td><td></td><td></td><td class="n">' + fm(P.i, 2) + '</td><td class="n">' + fm(P.e, 2) + '</td><td class="n">' + fm(P.o, 2) + '</td><td class="n">' + fm(P.t, 2) + '</td></tr></tfoot></table></div></div>';
+    }).join('');
+  }
+
+  function acctsBlock(H) {
+    const cyc = { '': 'OK', OK: 'WA', WA: 'RU', RU: '' };
+    $('accts').innerHTML = '<thead><tr><th>Cuenta</th><th>Estrategia</th><th>Implementación</th><th>Tier</th><th class="n">Int.</th><th class="n">Ext.</th><th class="n">Oper.</th><th class="n">Total</th><th>Estado</th></tr></thead><tbody>' +
+      K.ACCOUNTS.slice().sort((a, b) => a.n.localeCompare(b.n)).map((a) => {
+        const h = H.byAcc[a.n] || { i: 0, e: 0, o: 0 }, cur = st.est[a.n] || '';
+        return '<tr><td style="font-weight:600">' + K.esc(a.n) + '</td><td>' + a.est + '</td><td>' + a.imp + '</td><td>' + a.tier + '</td><td class="n">' + fm(h.i, 2) + '</td><td class="n">' + fm(h.e, 2) + '</td><td class="n">' + fm(h.o, 2) + '</td><td class="n">' + fm(h.i + h.e + h.o, 2) + '</td>' +
+          '<td><button class="es ' + cur.toLowerCase() + '" data-es="' + K.esc(a.n) + '" data-next="' + cyc[cur] + '" aria-label="Estado de ' + K.esc(a.n) + ': ' + (cur || 'sin definir') + '">' + (cur || '—') + '</button></td></tr>';
+      }).join('') + '</tbody>';
+  }
+
+  function render() { const H = hoursBlock(); climaBlock(); personsBlock(H); acctsBlock(H); }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) { st.month = b.dataset.m; render(); }
+    else if (b.dataset.k) { const n = Number(b.dataset.n); st.cur[b.dataset.k] = st.cur[b.dataset.k] === n ? null : n; climaBlock(); }
+    else if (b.id === 'reg' && st.cur.p && st.cur.l) { K.addClima({ fecha: today, persona: K.SESSION.person, p: st.cur.p, l: st.cur.l }); st.cur = { p: null, l: null }; climaBlock(); }
+    else if (b.dataset.es) { if (b.dataset.next) st.est[b.dataset.es] = b.dataset.next; else delete st.est[b.dataset.es]; acctsBlock(K.hoursMonth(st.month)); }
+  });
+  document.addEventListener('change', (e) => {
+    const p = e.target.dataset && e.target.dataset.ded; if (!p) return;
+    st.ded[p] = Math.max(0, Math.min(1, parseFloat(e.target.value) || 0)); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Clima del equipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;--ke-muted:rgba(230,230,230,.6);--ke-border:rgba(230,230,230,.07);--ke-orange:#ff700a;--ke-ok:#9dffbf;--ke-warn:#ffd88a;--ke-bad:#ffb0a0;--ke-green:#4dcc80;--ke-blue:#4fa3ff}
+@font-face{font-family:'Bitroad';src:url(/_blob/2a7f0e34c01f1305d6d253a24f96149c) format('opentype')}
+body{margin:0;background:var(--ke-bg);color:var(--ke-text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.5}
+a{color:var(--ke-orange)}a:hover{color:#ff9a4d}
+button{font-family:inherit;cursor:pointer}
+.ke-nav{position:sticky;top:0;z-index:100;background:rgba(25,25,25,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ke-border);padding:0 48px;display:flex;align-items:center;flex-wrap:wrap}
+.ke-nav-logo{padding-right:24px;border-right:1px solid var(--ke-border);margin-right:8px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.ke-nav-logo img{width:32px;height:32px;object-fit:contain}
+.ke-wm b{display:block;font-family:'Bitroad',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;line-height:1}
+.ke-wm span{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-nav-tab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 14px;color:var(--ke-muted);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.ke-nav-tab:hover{color:var(--ke-text)}.ke-nav-tab.active{color:var(--ke-orange);border-bottom-color:var(--ke-orange)}
+.ke-grow{flex:1}
+.ke-user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.ke-av{width:28px;height:28px;border-radius:50%;background:rgba(255,112,10,.15);border:1px solid rgba(255,112,10,.4);color:var(--ke-orange);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.05em}
+.ke-wrap{max-width:1360px;margin:0 auto;padding:40px 48px 56px}
+.banner{background:rgba(255,112,10,.07);border:1px solid rgba(255,112,10,.25);border-radius:10px;padding:10px 16px;font-size:12px;color:#ffb27a;margin-bottom:28px}
+.ke-pg-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding-bottom:28px;margin-bottom:36px;border-bottom:2px solid rgba(255,112,10,.25);position:relative}
+.ke-pg-header::after{content:'';position:absolute;bottom:-2px;left:0;width:80px;height:2px;background:var(--ke-orange)}
+.ke-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ke-orange);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ke-eyebrow::before{content:'';width:18px;height:2px;background:var(--ke-orange);border-radius:999px;display:inline-block}
+.ke-pg-title{font-family:'Bitroad',sans-serif;font-size:clamp(32px,4vw,54px);line-height:1;color:var(--ke-text);margin:0 0 10px;font-weight:400}
+.ke-pg-title span{color:var(--ke-orange)}
+.ke-pg-sub{font-size:13px;color:var(--ke-muted);max-width:660px}
+.ke-pg-stat{text-align:right}.ke-pg-stat-val{font-family:'Bitroad',sans-serif;font-size:36px;color:var(--ke-orange);line-height:1}
+.ke-pg-stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ke-kc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden}
+.ke-kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ke-orange)}
+.ke-kc.g::before{background:var(--ke-green)}.ke-kc.o::before{background:var(--ke-warn)}.ke-kc.r::before{background:var(--ke-bad)}
+.ke-kl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ke-muted);margin-bottom:8px}
+.ke-kv{font-family:'Bitroad',sans-serif;font-size:34px;line-height:1;color:var(--ke-orange)}
+.ke-kv.g{color:var(--ke-green)}.ke-kv.o{color:var(--ke-warn)}.ke-kv.w{color:var(--ke-text)}
+.ke-ks{font-size:11px;color:var(--ke-muted);margin-top:6px}
+.ke-block{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.ke-block-top{height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.scroll{overflow-x:auto}
+.ke-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid;white-space:nowrap}
+.ke-c-ok{color:var(--ke-green);background:rgba(77,204,128,.08);border-color:rgba(77,204,128,.3)}
+.ke-c-warn{color:var(--ke-warn);background:rgba(255,216,138,.08);border-color:rgba(255,216,138,.3)}
+.ke-c-danger{color:var(--ke-bad);background:rgba(224,90,58,.08);border-color:rgba(224,90,58,.3)}
+.ke-c-accent{color:var(--ke-orange);background:rgba(255,112,10,.07);border-color:rgba(255,112,10,.25)}
+.ke-c-neutral{color:var(--ke-muted);background:rgba(255,255,255,.04);border-color:var(--ke-border)}
+.ke-alert{background:var(--ke-card);border:1px solid rgba(255,216,138,.18);border-left:3px solid var(--ke-warn);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:20px;font-size:13px;color:rgba(230,230,230,.75);line-height:1.7}
+.ke-sec-head{display:flex;align-items:center;gap:10px;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ke-border);flex-wrap:wrap}
+.ke-sec-line{width:20px;height:2px;background:var(--ke-orange);border-radius:999px}
+.ke-sec-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);flex:1}
+.ke-sec-pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.05em;background:rgba(255,112,10,.12);color:var(--ke-orange)}
+.ke-footer{padding:28px 48px;border-top:1px solid var(--ke-border);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ke-muted);letter-spacing:.12em;text-transform:uppercase}
+.ke-pg-sub.sm{margin-top:12px;font-size:12px}
+
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:14px;padding:16px 18px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pn{font-size:16px;font-weight:700}.pm{font-size:11px;color:var(--ke-muted);margin-bottom:12px}
+.dot{width:14px;height:14px;border-radius:50%;background:#3a3a3a;flex-shrink:0}
+.dot.g{background:var(--ke-green)}.dot.a{background:var(--ke-warn)}.dot.r{background:#e8745a}
+.rt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.rl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ke-muted)}
+.rb{display:flex;gap:5px}
+.nb{width:30px;height:30px;border-radius:8px;border:1px solid rgba(230,230,230,.1);background:#262626;color:var(--ke-muted);font-size:12px;font-weight:700;padding:0}
+.vs{font-size:10px;opacity:.65;margin-top:6px;letter-spacing:.02em}
+.mtabs{display:flex;gap:8px;margin-bottom:12px}
+.mt{background:transparent;border:1px solid rgba(230,230,230,.15);border-radius:8px;color:var(--ke-muted);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px 16px}
+.mt.on{background:var(--ke-orange);border-color:var(--ke-orange);color:#191919}
+.nb:hover{border-color:var(--ke-orange)}
+.rg{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid rgba(230,230,230,.15);background:transparent;color:var(--ke-muted);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.rg.on{background:var(--ke-orange);border-color:var(--ke-orange);color:#191919;cursor:pointer}
+.nb.g5{background:var(--ke-green);border-color:var(--ke-green);color:#191919}.nb.g4{background:#8bd45e;border-color:#8bd45e;color:#191919}
+.nb.a3{background:var(--ke-warn);border-color:var(--ke-warn);color:#191919}.nb.r2{background:#e8745a;border-color:#e8745a;color:#191919}.nb.r1{background:#e05a3a;border-color:#e05a3a;color:#191919}
+.refs{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:12px;color:var(--ke-muted)}
+.refs span{display:inline-flex;align-items:center;gap:8px}
+.pdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+.pd{margin-bottom:0}
+.pdh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px}
+.pdn{font-family:'Bitroad',sans-serif;font-size:26px}
+.pds{padding:0 20px;font-size:11px;color:var(--ke-muted)}
+.pdf{display:flex;gap:16px;padding:12px 20px 0;flex-wrap:wrap}
+.fld{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ke-muted)}
+.fld input{width:64px;background:#262626;border:1px solid rgba(230,230,230,.15);border-radius:8px;color:var(--ke-text);font-family:inherit;font-size:14px;padding:5px 8px;text-align:right}
+.bars{padding:12px 20px 14px;display:flex;flex-direction:column;gap:8px}
+.bar{height:24px;border-radius:7px;background:#262626;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--ke-warn)}.bar i.cg{background:var(--ke-green)}.bar i.cr{background:#e8745a}.bar i.over{background:var(--ke-bad)}.bar i.hrs{background:rgba(255,112,10,.75)}
+.bar span{position:absolute;left:10px;top:0;line-height:24px;font-size:11px;font-weight:700;color:#191919}
+.bar.empty span{color:var(--ke-text)}
+.hr{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(120px,1fr) 44px repeat(4,54px);gap:6px;align-items:center;padding:8px 20px;border-top:1px solid rgba(230,230,230,.05);font-size:13px;min-width:560px}
+.hr.hd{background:var(--ke-header);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted)}
+.hr.ft{background:rgba(255,112,10,.04);border-top:1px solid rgba(255,112,10,.15);font-family:'Bitroad',sans-serif}
+.n{text-align:right}.mu{color:var(--ke-muted)}
+.ac{display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(100px,.8fr) minmax(110px,.8fr) 44px repeat(4,56px) 76px;gap:6px;align-items:center;padding:9px 18px;border-bottom:1px solid rgba(230,230,230,.05);font-size:13px;min-width:900px}
+.ac.hd{background:var(--ke-header);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted)}
+.es{background:transparent;border:1px solid rgba(230,230,230,.15);border-radius:6px;color:var(--ke-muted);font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px}
+.es.ok{color:var(--ke-green);border-color:rgba(77,204,128,.4);background:rgba(77,204,128,.08)}.es.wa{color:var(--ke-warn);border-color:rgba(255,216,138,.4);background:rgba(255,216,138,.08)}.es.ru{color:var(--ke-bad);border-color:rgba(224,90,58,.5);background:rgba(224,90,58,.1)}
+.gdot{width:10px;height:10px;border-radius:50%;background:var(--ke-green);display:inline-block;margin-right:6px}
+</style>
+</helmet>
+<nav class="ke-nav"><div class="ke-nav-logo"><img src="/_blob/b8078286d888d33330c494369f823868" alt="Krab-e"><div class="ke-wm"><b>KRAB-E</b><span>Hub Paid Media</span></div></div>
+<a class="ke-nav-tab" href="Main.dc.html">Hub</a><a class="ke-nav-tab" href="Gantt.dc.html">Gantt</a><a class="ke-nav-tab" href="MediaPlan.dc.html">Media Plan</a><a class="ke-nav-tab active" href="Equipo.dc.html">Clima del equipo</a><a class="ke-nav-tab" href="https://l10.krab-e.space/" target="_blank" rel="noopener">KB Status ↗</a>
+<div class="ke-grow"></div><div class="ke-user"><div class="ke-av">BO</div>Boni</div></nav>
+<div class="ke-wrap">
+<div class="banner">PROTOTIPO · Cuentas, tiers, responsables, horas y media plan de noviembre son reales (hojas del equipo). Lo marcado como "ejemplo" son valores de prueba.</div>
+<div class="ke-pg-header"><div><div class="ke-eyebrow">Equipo · Paid Media</div><h1 class="ke-pg-title">CLIMA<br><span>DEL EQUIPO</span></h1><div class="ke-pg-sub">Cómo está cada persona, qué cuentas maneja y cuántas horas le dedica a cada una. Horas de noviembre (cerrado) y de diciembre (parcial, desde los calendarios), cada indicador contra su meta.</div></div>
+<div class="ke-pg-stat"><div class="ke-pg-stat-val">{{k.avg}}</div><div class="ke-pg-stat-lbl">clima general del área</div></div></div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Tablero operativo · Paid Media</span><span class="ke-sec-pill">Noviembre 2026 · mes activo</span></div>
+<div class="ke-grid-auto">
+<div class="ke-kc o"><div class="ke-kl">Volumen · cuentas</div><div class="ke-kv o">25,0</div><div class="ke-ks">objetivo 28 · <span class="ke-chip ke-c-warn">89,3% · Warning</span></div><div class="ke-ks">oct 26,0 · 100%</div></div>
+<div class="ke-kc o"><div class="ke-kl">Ticket promedio</div><div class="ke-kv o">$1.371.509</div><div class="ke-ks">objetivo $1.485.161 · <span class="ke-chip ke-c-warn">92,3% · Warning</span></div><div class="ke-ks">oct $1.310.777 · 90,0%</div></div>
+<div class="ke-kc r"><div class="ke-kl">Eficiencia por recurso</div><div class="ke-kv" style="color:var(--ke-bad)">4,7</div><div class="ke-ks">objetivo 6,5 · <span class="ke-chip ke-c-danger">72,6% · Fuera de objetivo</span></div><div class="ke-ks">oct 4,91 · 75,5%</div></div>
+<div class="ke-kc r"><div class="ke-kl">Tasa de churn</div><div class="ke-kv" style="color:var(--ke-bad)">4,0%</div><div class="ke-ks">objetivo 4% · <span class="ke-chip ke-c-danger">100% · Fuera de objetivo</span></div><div class="ke-ks">oct 8,00% · 200%</div></div>
+</div>
+<div class="ke-pg-sub sm">Fuente: Tablero Operativo Krab-e 2026, solo el área de Paid Media (última edición del archivo: 12/11). Los estados son los del tablero.</div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Horas del equipo</span><span class="ke-sec-pill">{{k.sub}}</span></div>
+<div class="mtabs"><sc-for list="{{months}}" as="m" hint-placeholder-count="2"><button class="mt {{m.cls}}" onClick="{{m.fn}}" aria-pressed="{{m.on}}">{{m.label}}</button></sc-for></div>
+<div class="ke-grid-auto">
+<sc-for list="{{hk}}" as="c" hint-placeholder-count="5"><div class="ke-kc {{c.kc}}"><div class="ke-kl">{{c.label}}</div><div class="ke-kv {{c.kv}}">{{c.val}}</div><div class="ke-ks">{{c.s1}} <span class="ke-chip {{c.chip}}">{{c.chipText}}</span></div><div class="ke-ks">{{c.s2}}</div><div class="ke-ks vs">{{c.vs}}</div></div></sc-for>
+</div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Clima del área</span><span class="ke-sec-pill">Se acumula con los registros de cada persona</span></div>
+<div class="ke-grid-auto">
+<div class="ke-kc o"><div class="ke-kl">Clima general</div><div class="ke-kv o">{{k.avg}}</div><div class="ke-ks"><span class="dot {{k.dot}}" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>{{k.lvl}}</div></div>
+<div class="ke-kc"><div class="ke-kl">Personal</div><div class="ke-kv">{{k.avP}}</div><div class="ke-ks">promedio del área</div></div>
+<div class="ke-kc"><div class="ke-kl">Laboral</div><div class="ke-kv">{{k.avL}}</div><div class="ke-ks">promedio del área</div></div>
+<div class="ke-kc"><div class="ke-kl">Registros</div><div class="ke-kv">{{k.n}}</div><div class="ke-ks">{{k.who}} registraron</div></div>
+</div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Semáforo por persona</span><span class="ke-sec-pill">Cada uno registra su clima · 1 a 5</span></div>
+<div class="team">
+<sc-for list="{{cards}}" as="p" hint-placeholder-count="6"><div class="pc">
+<div class="ph"><div class="pn">{{p.name}}</div><div class="dot {{p.dot}}" role="img" aria-label="{{p.dotLabel}}"></div></div>
+<div class="pm">{{p.meta}}</div>
+<div class="rt"><div class="rl">Personal</div><div class="rb"><sc-for list="{{p.pb}}" as="b" hint-placeholder-count="5"><button class="nb {{b.cls}}" onClick="{{b.fn}}" aria-pressed="{{b.on}}" aria-label="{{b.label}}">{{b.n}}</button></sc-for></div></div>
+<div class="rt"><div class="rl">Laboral</div><div class="rb"><sc-for list="{{p.lb}}" as="b" hint-placeholder-count="5"><button class="nb {{b.cls}}" onClick="{{b.fn}}" aria-pressed="{{b.on}}" aria-label="{{b.label}}">{{b.n}}</button></sc-for></div></div>
+<button class="rg {{p.rgCls}}" onClick="{{p.reg}}" disabled="{{p.rgOff}}">Registrar mi clima</button>
+<div class="bar {{p.barEmpty}}" style="margin-top:12px"><i class="{{p.barCls}}" style="width:{{p.barW}}"></i><span>{{p.avgText}}</span></div>
+<div class="pm" style="margin:6px 0 0">{{p.detail}}</div>
+</div></sc-for>
+</div>
+<div class="refs"><b style="font-size:10px;letter-spacing:.16em;text-transform:uppercase">Referencias</b>
+<span><i class="dot g"></i>Verde · promedio de 3,5 a 5</span><span><i class="dot a"></i>Ámbar · de 2,5 a 3,5</span><span><i class="dot r"></i>Rojo · hasta 2,5</span><span><i class="dot"></i>Sin datos · falta una nota</span><span>1 = muy mal · 5 = muy bien · cada persona elige su Personal y su Laboral y toca Registrar; el promedio se va acumulando</span></div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Cuentas y horas por analista</span><span class="ke-sec-pill">{{k.sub}} · tier: 0 = 2 · 1 y 2 = 1 · 3 = 0,5</span></div>
+<div class="pdg">
+<sc-for list="{{persons}}" as="d" hint-placeholder-count="6"><div class="ke-block pd"><div class="ke-block-top"></div>
+<div class="pdh"><div class="pdn">{{d.name}}</div><span class="ke-chip ke-c-accent">{{d.nCuentas}} cuentas</span></div>
+<div class="pds">Estrategia {{d.est}} · Implementación {{d.imp}} · {{d.tiers}}</div>
+<div class="pdf"><label class="fld">Dedicación <input type="number" min="0" max="1" step="0.1" value="{{d.ded}}" onInput="{{d.setDed}}"></label></div>
+<div class="bars"><div class="bar"><i class="hrs {{d.hCls}}" style="width:{{d.hW}}"></i><span>{{d.hText}}</span></div></div>
+<div class="scroll"><div class="hr hd"><div>Cliente</div><div>Rol</div><div>Tier</div><div class="n">Int.</div><div class="n">Ext.</div><div class="n">Oper.</div><div class="n">Total</div></div>
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="8"><div class="hr"><div>{{r.c}}</div><div class="mu">{{r.roles}}</div><div>{{r.tier}}</div><div class="n">{{r.i}}</div><div class="n">{{r.e}}</div><div class="n">{{r.o}}</div><div class="n">{{r.t}}</div></div></sc-for>
+<div class="hr ft"><div>Total</div><div></div><div></div><div class="n">{{d.ti}}</div><div class="n">{{d.te}}</div><div class="n">{{d.to}}</div><div class="n">{{d.tt}}</div></div></div>
+</div></sc-for>
+</div>
+
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Estado de cada cuenta</span></div>
+<div class="ke-block scroll"><div class="ke-block-top"></div>
+<div class="ac hd"><div>Cuenta</div><div>Estrategia</div><div>Implementación</div><div>Tier</div><div class="n">Int.</div><div class="n">Ext.</div><div class="n">Oper.</div><div class="n">Total</div><div>Estado</div></div>
+<sc-for list="{{accts}}" as="a" hint-placeholder-count="8"><div class="ac"><div style="font-weight:600">{{a.name}}</div><div>{{a.est}}</div><div>{{a.imp}}</div><div>{{a.tier}}</div><div class="n">{{a.i}}</div><div class="n">{{a.e}}</div><div class="n">{{a.o}}</div><div class="n">{{a.t}}</div><div><button class="es {{a.cls}}" onClick="{{a.fn}}" aria-label="Estado de {{a.name}}: {{a.label}}">{{a.label}}</button></div></div></sc-for>
+</div>
+<div class="refs"><b style="font-size:10px;letter-spacing:.16em;text-transform:uppercase">Referencias</b><span><span class="ke-chip ke-c-ok">OK</span>al día</span><span><span class="ke-chip ke-c-warn">WA</span>warning</span><span><span class="ke-chip ke-c-danger">RU</span>retención urgente</span><span>clic en el estado para cambiarlo (ejemplo, arranca sin definir)</span></div>
+<div class="ke-alert"><b>Para revisar en las planillas:</b> en la planilla de equipo el resumen de Implementación dice Santi 12 y Caro 11, que suma 23. Calculado desde el tier da Santi 11 y Caro 10,5, que suma los 21,5 del total; acá se calcula siempre desde el tier. En las horas de octubre aparecen clientes que no están en la cartera de noviembre (Overtech, Maitess, Kankay, Vacalin, Tienda Napoli) y White Carrot no tiene horas cargadas.</div>
+</div>
+<div class="ke-footer"><img src="/_blob/b8078286d888d33330c494369f823868" alt="" style="width:28px;height:28px;object-fit:contain;opacity:.7"><div>Hub Paid Media · Krab-e · Prototipo</div><img src="/_blob/7dc53f1a5241ee491c6b201d4e996e53" alt="" style="width:32px;height:32px;object-fit:contain;opacity:.2"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+const DATA = {"accounts":[{"n":"Regina","tier":1,"peso":1,"est":"Camila","imp":"Caro"},{"n":"Oxford Polo","tier":1,"peso":1,"est":"Sebas","imp":"Caro"},{"n":"UMMA","tier":2,"peso":1,"est":"Facu","imp":"Caro"},{"n":"Lucky Brand","tier":1,"peso":1,"est":"Sebas","imp":"Caro"},{"n":"Legión Extranjera","tier":0,"peso":2,"est":"Camila","imp":"Santi"},{"n":"Wanama Kids","tier":1,"peso":1,"est":"Camila","imp":"Caro"},{"n":"White Carrot","tier":1,"peso":1,"est":"Camila","imp":"Santi"},{"n":"Tienda Mi Pañal","tier":2,"peso":1,"est":"Santi","imp":"Santi"},{"n":"El Burgues","tier":0,"peso":2,"est":"Facu","imp":"Santi"},{"n":"Colombraro","tier":1,"peso":1,"est":"Facu","imp":"Santi"},{"n":"The Ann Wagner","tier":1,"peso":1,"est":"Camila","imp":"Santi"},{"n":"Rey Ferretero","tier":3,"peso":0.5,"est":"Santi","imp":"Santi"},{"n":"Famusic","tier":3,"peso":0.5,"est":"Santi","imp":"Caro"},{"n":"Riera Golf","tier":3,"peso":0.5,"est":"Santi","imp":"Santi"},{"n":"Marian Todo Organizado","tier":1,"peso":1,"est":"Facu","imp":"Caro"},{"n":"ArteBA","tier":0,"peso":2,"est":"Camila","imp":"Caro"},{"n":"Garzón García","tier":1,"peso":1,"est":"Facu","imp":"Caro"},{"n":"Queen Juana","tier":1,"peso":1,"est":"Camila","imp":"Santi"},{"n":"Cabrales","tier":1,"peso":1,"est":"Facu","imp":"Caro"},{"n":"Pucheta Paz","tier":1,"peso":1,"est":"Camila","imp":"Santi"}],"m":{"nov":{"people":{"Camila":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":10.8,"e":0,"o":65.5,"out":false},{"c":"Wanama Kids","roles":["Estrategia"],"tier":1,"i":0.25,"e":1.5,"o":7,"out":false},{"c":"Queen Juana","roles":["Estrategia"],"tier":1,"i":0,"e":1.75,"o":6,"out":false},{"c":"White Carrot","roles":["Estrategia"],"tier":1,"i":0.5,"e":3,"o":3,"out":false},{"c":"Regina","roles":["Estrategia"],"tier":1,"i":0,"e":1.5,"o":3.5,"out":false},{"c":"Legión Extranjera","roles":["Estrategia"],"tier":0,"i":0.5,"e":2,"o":1,"out":false},{"c":"The Ann Wagner","roles":["Estrategia"],"tier":1,"i":0,"e":1,"o":2,"out":false},{"c":"ArteBA","roles":["Estrategia"],"tier":0,"i":0,"e":0,"o":0,"out":false},{"c":"Pucheta Paz","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":0,"out":false}],"Sebas":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":26.3,"e":0,"o":54.75,"out":false},{"c":"Lucky Brand","roles":["Estrategia"],"tier":1,"i":1.25,"e":2.25,"o":12.5,"out":false},{"c":"Oxford Polo","roles":["Estrategia"],"tier":1,"i":0,"e":2.25,"o":8,"out":false},{"c":"Marian Todo Organizado","roles":[],"tier":1,"i":2.83,"e":2.5,"o":4,"out":false},{"c":"Legión Extranjera","roles":[],"tier":0,"i":0,"e":0,"o":1.5,"out":false},{"c":"Queen Juana","roles":[],"tier":1,"i":0,"e":0,"o":1,"out":false},{"c":"Regina","roles":[],"tier":1,"i":1,"e":0,"o":0,"out":false},{"c":"Comunidad Cool","roles":[],"tier":null,"i":0.5,"e":0,"o":0,"out":true},{"c":"Tienda Mi Pañal","roles":[],"tier":2,"i":0,"e":0,"o":0.5,"out":false}],"Facu":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":9.3,"e":0.5,"o":75.75,"out":false},{"c":"Marian Todo Organizado","roles":["Estrategia"],"tier":1,"i":2.67,"e":4,"o":8.75,"out":false},{"c":"Garzón García","roles":["Estrategia"],"tier":1,"i":2.33,"e":1.5,"o":4.75,"out":false},{"c":"UMMA","roles":["Estrategia"],"tier":2,"i":0,"e":0.5,"o":6,"out":false},{"c":"El Burgues","roles":["Estrategia"],"tier":0,"i":0,"e":2.75,"o":2,"out":false},{"c":"Colombraro","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":1.5,"out":false},{"c":"Cabrales","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":1.5,"out":false}],"Santi":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":14.3,"e":0,"o":57.75,"out":false},{"c":"Rey Ferretero","roles":["Estrategia","Implementación"],"tier":3,"i":0,"e":0,"o":12,"out":false},{"c":"White Carrot","roles":["Implementación"],"tier":1,"i":0.5,"e":3,"o":8.5,"out":false},{"c":"El Burgues","roles":["Implementación"],"tier":0,"i":0,"e":2.75,"o":8.5,"out":false},{"c":"Tienda Mi Pañal","roles":["Estrategia","Implementación"],"tier":2,"i":0,"e":1,"o":8,"out":false},{"c":"Famusic","roles":["Estrategia"],"tier":3,"i":0,"e":1.5,"o":5.25,"out":false},{"c":"Colombraro","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":6,"out":false},{"c":"Queen Juana","roles":["Implementación"],"tier":1,"i":0,"e":0.5,"o":5.5,"out":false},{"c":"The Ann Wagner","roles":["Implementación"],"tier":1,"i":0,"e":1,"o":4.5,"out":false},{"c":"Pucheta Paz","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":5,"out":false},{"c":"Legión Extranjera","roles":["Implementación"],"tier":0,"i":0.5,"e":0,"o":3.5,"out":false},{"c":"Riera Golf","roles":["Estrategia","Implementación"],"tier":3,"i":0,"e":1,"o":2,"out":false},{"c":"Goalty","roles":[],"tier":null,"i":0,"e":0,"o":0.75,"out":true}],"Caro":[{"c":"Garzón García","roles":["Implementación"],"tier":1,"i":3.33,"e":0,"o":22,"out":false},{"c":"Cabrales","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":22.75,"out":false},{"c":"Marian Todo Organizado","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":22,"out":false},{"c":"Regina","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":17.5,"out":false},{"c":"Wanama Kids","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":17.25,"out":false},{"c":"Krab-e (interno)","roles":[],"tier":null,"i":5.05,"e":0,"o":5,"out":false},{"c":"Lucky Brand","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":9,"out":false},{"c":"Oxford Polo","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":8.75,"out":false},{"c":"Legión Extranjera","roles":[],"tier":0,"i":0,"e":0,"o":7.5,"out":false},{"c":"ArteBA","roles":["Implementación"],"tier":0,"i":0,"e":0,"o":1,"out":false},{"c":"Rey Ferretero","roles":[],"tier":3,"i":0,"e":0,"o":1,"out":false},{"c":"El Burgues","roles":[],"tier":0,"i":0,"e":0,"o":1,"out":false},{"c":"UMMA","roles":["Implementación"],"tier":2,"i":0,"e":0,"o":0,"out":false},{"c":"Famusic","roles":["Implementación"],"tier":3,"i":0,"e":0,"o":0,"out":false}],"Emilio":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":31.38,"e":0,"o":138,"out":false},{"c":"Marian Todo Organizado","roles":[],"tier":1,"i":2.67,"e":6.5,"o":0,"out":false},{"c":"White Carrot","roles":[],"tier":1,"i":0.5,"e":3,"o":1,"out":false},{"c":"Wanama Kids","roles":[],"tier":1,"i":3,"e":0.5,"o":0,"out":false},{"c":"ArteBA","roles":[],"tier":0,"i":0,"e":3,"o":0,"out":false},{"c":"Garzón García","roles":[],"tier":1,"i":0.75,"e":1.5,"o":0,"out":false},{"c":"El Burgues","roles":[],"tier":0,"i":0,"e":2.25,"o":0,"out":false},{"c":"UltraGrif","roles":[],"tier":null,"i":0,"e":2,"o":0,"out":true},{"c":"Queen Juana","roles":[],"tier":1,"i":0,"e":1.5,"o":0,"out":false},{"c":"Legión Extranjera","roles":[],"tier":0,"i":0.5,"e":0,"o":0.25,"out":false}]},"acch":{"Wanama Kids":{"i":3.25,"e":2.0,"o":24.25},"Queen Juana":{"i":0,"e":3.75,"o":12.5},"White Carrot":{"i":1.5,"e":9,"o":12.5},"Regina":{"i":1,"e":1.5,"o":21.0},"Legión Extranjera":{"i":1.5,"e":2,"o":13.75},"The Ann Wagner":{"i":0,"e":2,"o":6.5},"ArteBA":{"i":0,"e":3,"o":1},"Pucheta Paz":{"i":0,"e":0,"o":5},"Lucky Brand":{"i":1.25,"e":2.25,"o":21.5},"Oxford Polo":{"i":0,"e":2.25,"o":16.75},"Marian Todo Organizado":{"i":8.17,"e":13.0,"o":34.75},"Tienda Mi Pañal":{"i":0,"e":1,"o":8.5},"Garzón García":{"i":6.41,"e":3.0,"o":26.75},"UMMA":{"i":0,"e":0.5,"o":6},"El Burgues":{"i":0,"e":7.75,"o":11.5},"Colombraro":{"i":0,"e":0,"o":7.5},"Cabrales":{"i":0,"e":0,"o":24.25},"Rey Ferretero":{"i":0,"e":0,"o":13},"Famusic":{"i":0,"e":1.5,"o":5.25},"Riera Golf":{"i":0,"e":1,"o":2}}},"dic":{"people":{"Camila":[{"c":"Wanama Kids","roles":["Estrategia"],"tier":1,"i":0,"e":2.75,"o":6.75,"out":false},{"c":"Legión Extranjera","roles":["Estrategia"],"tier":0,"i":0.25,"e":1.75,"o":7.25,"out":false},{"c":"Regina","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":8.75,"out":false},{"c":"Queen Juana","roles":["Estrategia"],"tier":1,"i":0,"e":1.5,"o":6.75,"out":false},{"c":"White Carrot","roles":["Estrategia"],"tier":1,"i":0.5,"e":2.0,"o":4.75,"out":false},{"c":"Krab-e (interno)","roles":[],"tier":null,"i":1.75,"e":0,"o":4.75,"out":false},{"c":"Oxford Polo","roles":[],"tier":1,"i":0.25,"e":0.75,"o":4.42,"out":false},{"c":"Lucky Brand","roles":[],"tier":1,"i":0,"e":0.75,"o":2.25,"out":false},{"c":"Pucheta Paz","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":2.5,"out":false},{"c":"The Ann Wagner","roles":["Estrategia"],"tier":1,"i":0,"e":0.83,"o":1.5,"out":false},{"c":"ArteBA","roles":["Estrategia"],"tier":0,"i":0,"e":0,"o":0,"out":false}],"Sebas":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":8.75,"e":0,"o":2.0,"out":false},{"c":"Lucky Brand","roles":["Estrategia"],"tier":1,"i":0,"e":1.25,"o":3.0,"out":false},{"c":"Oxford Polo","roles":["Estrategia"],"tier":1,"i":0,"e":2.25,"o":1.5,"out":false},{"c":"Marian Todo Organizado","roles":[],"tier":1,"i":0.83,"e":1.0,"o":0,"out":false},{"c":"Regina","roles":[],"tier":1,"i":0.5,"e":0,"o":0,"out":false}],"Facu":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":5.0,"e":0,"o":25.33,"out":false},{"c":"Marian Todo Organizado","roles":["Estrategia"],"tier":1,"i":2.42,"e":1.0,"o":5.58,"out":false},{"c":"Garzón García","roles":["Estrategia"],"tier":1,"i":2.0,"e":0.5,"o":2.5,"out":false},{"c":"Cabrales","roles":["Estrategia"],"tier":1,"i":0,"e":0.75,"o":3.0,"out":false},{"c":"UMMA","roles":["Estrategia"],"tier":2,"i":0,"e":0.5,"o":1.83,"out":false},{"c":"El Burgues","roles":["Estrategia"],"tier":0,"i":0,"e":0.75,"o":1.0,"out":false},{"c":"Colombraro","roles":["Estrategia"],"tier":1,"i":0,"e":0,"o":1.5,"out":false},{"c":"White Carrot","roles":[],"tier":1,"i":0.5,"e":0,"o":0,"out":false}],"Santi":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":1.5,"e":0,"o":7.75,"out":false},{"c":"Riera Golf","roles":["Estrategia","Implementación"],"tier":3,"i":0,"e":1.0,"o":4.5,"out":false},{"c":"White Carrot","roles":["Implementación"],"tier":1,"i":0.5,"e":1.0,"o":3.0,"out":false},{"c":"Legión Extranjera","roles":["Implementación"],"tier":0,"i":0,"e":0,"o":4.0,"out":false},{"c":"Tienda Mi Pañal","roles":["Estrategia","Implementación"],"tier":2,"i":0,"e":0.5,"o":3.0,"out":false},{"c":"El Burgues","roles":["Implementación"],"tier":0,"i":0,"e":0.75,"o":1.5,"out":false},{"c":"The Ann Wagner","roles":["Implementación"],"tier":1,"i":0,"e":0.5,"o":1.5,"out":false},{"c":"Rey Ferretero","roles":["Estrategia","Implementación"],"tier":3,"i":0,"e":0,"o":1.75,"out":false},{"c":"Famusic","roles":["Estrategia"],"tier":3,"i":0,"e":0,"o":1.0,"out":false},{"c":"Queen Juana","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":1.0,"out":false},{"c":"Pucheta Paz","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":1.0,"out":false},{"c":"Wanama Kids","roles":[],"tier":1,"i":0,"e":0,"o":1.0,"out":false},{"c":"Colombraro","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":0,"out":false}],"Caro":[{"c":"Wanama Kids","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":3.0,"out":false},{"c":"Legión Extranjera","roles":[],"tier":0,"i":0,"e":0,"o":2.5,"out":false},{"c":"Garzón García","roles":["Implementación"],"tier":1,"i":2.0,"e":0,"o":0,"out":false},{"c":"Lucky Brand","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":1.75,"out":false},{"c":"Krab-e (interno)","roles":[],"tier":null,"i":1.5,"e":0,"o":0,"out":false},{"c":"Oxford Polo","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":1.5,"out":false},{"c":"Regina","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":0.5,"out":false},{"c":"UMMA","roles":["Implementación"],"tier":2,"i":0,"e":0,"o":0,"out":false},{"c":"Famusic","roles":["Implementación"],"tier":3,"i":0,"e":0,"o":0,"out":false},{"c":"Marian Todo Organizado","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":0,"out":false},{"c":"ArteBA","roles":["Implementación"],"tier":0,"i":0,"e":0,"o":0,"out":false},{"c":"Cabrales","roles":["Implementación"],"tier":1,"i":0,"e":0,"o":0,"out":false}],"Emilio":[{"c":"Krab-e (interno)","roles":[],"tier":null,"i":9.78,"e":0,"o":22.72,"out":false},{"c":"Marian Todo Organizado","roles":[],"tier":1,"i":1.83,"e":1.0,"o":1.0,"out":false},{"c":"White Carrot","roles":[],"tier":1,"i":0,"e":2.0,"o":0,"out":false},{"c":"Garzón García","roles":[],"tier":1,"i":0.58,"e":0.5,"o":0,"out":false},{"c":"Wanama Kids","roles":[],"tier":1,"i":1.0,"e":0,"o":0,"out":false},{"c":"El Burgues","roles":[],"tier":0,"i":0,"e":0.75,"o":0,"out":false},{"c":"Queen Juana","roles":[],"tier":1,"i":0,"e":0.5,"o":0,"out":false},{"c":"Legión Extranjera","roles":[],"tier":0,"i":0.25,"e":0,"o":0,"out":false}]},"acch":{"Wanama Kids":{"i":1.0,"e":2.75,"o":10.75},"Regina":{"i":0.5,"e":0,"o":9.25},"Queen Juana":{"i":0,"e":2.0,"o":7.75},"White Carrot":{"i":1.5,"e":5.0,"o":7.75},"Pucheta Paz":{"i":0,"e":0,"o":3.5},"Legión Extranjera":{"i":0.5,"e":1.75,"o":13.75},"Oxford Polo":{"i":0.25,"e":3.0,"o":7.42},"Lucky Brand":{"i":0,"e":2.0,"o":7.0},"The Ann Wagner":{"i":0,"e":1.33,"o":3.0},"ArteBA":{"i":0,"e":0,"o":0},"Marian Todo Organizado":{"i":5.08,"e":3.0,"o":6.58},"UMMA":{"i":0,"e":0.5,"o":1.83},"El Burgues":{"i":0,"e":2.25,"o":2.5},"Garzón García":{"i":4.58,"e":1.0,"o":2.5},"Cabrales":{"i":0,"e":0.75,"o":3.0},"Colombraro":{"i":0,"e":0,"o":1.5},"Rey Ferretero":{"i":0,"e":0,"o":1.75},"Riera Golf":{"i":0,"e":1.0,"o":4.5},"Famusic":{"i":0,"e":0,"o":1.0},"Tienda Mi Pañal":{"i":0,"e":0.5,"o":3.0}}}}};
+const ORDER = ['Camila', 'Sebas', 'Facu', 'Santi', 'Caro', 'Emilio'];
+const fm = (n, d) => Number(n).toFixed(d === undefined ? 1 : d).replace('.', ',');
+const CAP = { nov: { all: 168 }, dic: { Camila: 72, Sebas: 72, Facu: 72, Santi: 48, Caro: 72, Emilio: 72 } };
+const OBJ = 890.4;
+const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const cur = {}, hist = {};
+    ORDER.forEach(p => { cur[p] = { p: null, l: null }; hist[p] = []; });
+    const ded = {};
+    ORDER.forEach(p => { ded[p] = 1; });
+    this.state = { cur: cur, hist: hist, ded: ded, est: {}, month: 'nov' };
+  }
+  tiersText(p) {
+    const c = [0, 0, 0, 0];
+    DATA.accounts.forEach(a => { if (a.est === p) c[a.tier]++; if (a.imp === p) c[a.tier]++; });
+    return 'Tier 0: ' + c[0] + ' · Tier 1: ' + c[1] + ' · Tier 2: ' + c[2] + ' · Tier 3: ' + c[3];
+  }
+  load(p) {
+    return { est: sum(DATA.accounts.filter(a => a.est === p), a => a.peso), imp: sum(DATA.accounts.filter(a => a.imp === p), a => a.peso) };
+  }
+  renderVals() {
+    const st = this.state;
+    const M = DATA.m[st.month];
+    const btnCls = (n, on) => { if (!on) return ''; return n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'a3' : n === 2 ? 'r2' : 'r1'; };
+    const mkBtns = (p, key, label) => [1, 2, 3, 4, 5].map(n => {
+      const on = st.cur[p][key] === n;
+      return { n: String(n), on: on, cls: btnCls(n, on), label: label + ' ' + n + ' de 5 para ' + p, fn: () => {
+        const c = Object.assign({}, this.state.cur);
+        c[p] = Object.assign({}, c[p]);
+        c[p][key] = c[p][key] === n ? null : n;
+        this.setState({ cur: c });
+      } };
+    });
+    const mean = (arr) => arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : null;
+    const level = (avg) => avg === null ? ['', 'Sin datos', ''] : avg >= 3.5 ? ['g', 'Verde', 'cg'] : avg > 2.5 ? ['a', 'Ámbar', ''] : ['r', 'Rojo', 'cr'];
+    let allP = [], allL = [], who = 0;
+    const cards = ORDER.map(p => {
+      const h = st.hist[p];
+      const aP = mean(h.map(x => x.p)), aL = mean(h.map(x => x.l));
+      const avg = h.length ? (aP + aL) / 2 : null;
+      h.forEach(x => { allP.push(x.p); allL.push(x.l); });
+      if (h.length) who++;
+      const lv = level(avg);
+      const cu = st.cur[p];
+      const ready = !!(cu.p && cu.l);
+      const ld = this.load(p);
+      const hrs = sum(M.people[p], r => r.i + r.e + r.o);
+      return { name: p, dot: lv[0], dotLabel: lv[1], meta: fm(ld.est + ld.imp) + ' cuentas · ' + fm(hrs) + (st.month === 'nov' ? ' hs nov' : ' hs dic'),
+        pb: mkBtns(p, 'p', 'Personal'), lb: mkBtns(p, 'l', 'Laboral'),
+        rgCls: ready ? 'on' : '', rgOff: !ready,
+        reg: () => {
+          if (!ready) return;
+          const hh = Object.assign({}, this.state.hist); hh[p] = hh[p].concat([{ p: cu.p, l: cu.l }]);
+          const c = Object.assign({}, this.state.cur); c[p] = { p: null, l: null };
+          this.setState({ hist: hh, cur: c });
+        },
+        barW: avg === null ? '0%' : (avg / 5 * 100) + '%', barEmpty: avg === null ? 'empty' : '', barCls: lv[2],
+        avgText: avg === null ? 'sin registros todavía' : 'promedio ' + fm(avg) + ' / 5',
+        detail: avg === null ? 'Personal – · Laboral –' : 'Personal ' + fm(aP) + ' · Laboral ' + fm(aL) + ' · ' + h.length + (h.length === 1 ? ' registro' : ' registros') };
+    });
+    const aPa = mean(allP), aLa = mean(allL);
+    const aAll = aPa === null ? null : (aPa + aLa) / 2;
+    const lva = level(aAll);
+    const persons = ORDER.map(p => {
+      const ld = this.load(p);
+      const load = ld.est + ld.imp;
+      const ded = st.ded[p];
+      const rows = M.people[p];
+      const ti = sum(rows, r => r.i), te = sum(rows, r => r.e), to = sum(rows, r => r.o), tt = ti + te + to;
+      const cap = (st.month === 'nov' ? 168 : CAP.dic[p]) * ded;
+      const hp = cap > 0 ? tt / cap : null;
+      return {
+        name: p, ded: String(ded), est: fm(ld.est), imp: fm(ld.imp), nCuentas: fm(load), tiers: this.tiersText(p),
+        hW: hp === null ? '0%' : Math.min(100, hp * 100) + '%', hCls: hp > 1 ? 'over' : '',
+        hText: hp === null ? 'sin dedicación' : 'horas ' + fm(tt) + ' / ' + fm(cap, 0) + ' · ' + Math.round(hp * 100) + '%',
+        setDed: (e) => { const o = Object.assign({}, this.state.ded); o[p] = parseFloat(e.target.value) || 0; this.setState({ ded: o }); },
+        rows: rows.map(r => ({ c: r.c + (r.out ? ' (fuera de cartera)' : ''), roles: r.roles.length ? r.roles.join(' + ') : '—', tier: r.tier === null ? '—' : String(r.tier), i: fm(r.i, 2), e: fm(r.e, 2), o: fm(r.o, 2), t: fm(r.i + r.e + r.o, 2) })),
+        ti: fm(ti, 2), te: fm(te, 2), to: fm(to, 2), tt: fm(tt, 2)
+      };
+    });
+    const cycle = { null: 'OK', OK: 'WA', WA: 'RU', RU: null };
+    const accts = DATA.accounts.slice().sort((a, b) => a.n.localeCompare(b.n)).map(a => {
+      const h = M.acch[a.n] || { i: 0, e: 0, o: 0 };
+      const cur = st.est[a.n] || null;
+      return { name: a.n, est: a.est, imp: a.imp, tier: String(a.tier), i: fm(h.i, 2), e: fm(h.e, 2), o: fm(h.o, 2), t: fm(h.i + h.e + h.o, 2),
+        label: cur || '—', cls: cur ? cur.toLowerCase() : '',
+        fn: () => { const e = Object.assign({}, this.state.est); const nx = cycle[String(cur)]; if (nx) e[a.n] = nx; else delete e[a.n]; this.setState({ est: e }); } };
+    });
+    const tot = ORDER.reduce((s, p) => { M.people[p].forEach(r => { s.i += r.i; s.e += r.e; s.o += r.o; }); return s; }, { i: 0, e: 0, o: 0 });
+    const T = tot.i + tot.e + tot.o;
+    const pc = (x) => fm(x / T * 100) + '%';
+    const chipFor = (r) => r >= 0.95 && r <= 1.05 ? 'ke-c-ok' : r >= 0.85 && r <= 1.15 ? 'ke-c-warn' : 'ke-c-danger';
+    const P = (o) => { const t = o.i + o.e + o.o; return { T: t, i: o.i / t * 100, e: o.e / t * 100, o: o.o / t * 100 }; };
+    const OCT = P({ i: 151.65, e: 83.25, o: 670.09 });
+    const nv = ORDER.reduce((s, p) => { DATA.m.nov.people[p].forEach(r => { s.i += r.i; s.e += r.e; s.o += r.o; }); return s; }, { i: 0, e: 0, o: 0 });
+    const NOV = P(nv);
+    let hk, sub;
+    if (st.month === 'nov') {
+      sub = 'Noviembre · cerrado';
+      const idle = Math.max(0, 1 - T / OBJ) * 100, ri = tot.i / T / 0.15, re = tot.e / T / 0.15, rh = T / OBJ;
+      const okN = [chipFor(rh), chipFor(ri), (idle >= 8 && idle <= 12) ? 'ke-c-ok' : 'x', chipFor(re)].filter(x => x === 'ke-c-ok').length;
+      hk = [
+        { kc: 'o', kv: '', label: 'Horas noviembre', val: fm(T, 0), s1: 'objetivo 890,4 ·', chip: chipFor(rh), chipText: fm(rh * 100) + '% del objetivo', s2: '6 personas cargan horas', vs: 'vs oct: ' + fm(OCT.T, 0) + ' hs' },
+        { kc: 'o', kv: 'o', label: 'Reuniones internas', val: pc(tot.i), s1: 'meta 15% ·', chip: chipFor(ri), chipText: fm(ri * 100) + '% de la meta', s2: fm(tot.i, 2) + ' hs del total', vs: 'vs oct: ' + fm(OCT.i) + '%' },
+        { kc: 'o', kv: 'o', label: 'Capacidad ociosa', val: fm(idle) + '%', s1: 'meta entre 8% y 12% ·', chip: (idle >= 8 && idle <= 12) ? 'ke-c-ok' : 'ke-c-warn', chipText: idle < 8 ? fm(8 - idle) + ' pts bajo el rango' : 'en rango', s2: 'calculada: 1 - horas / objetivo', vs: 'vs oct: 0%' },
+        { kc: 'o', kv: 'o', label: 'Reuniones externas', val: pc(tot.e), s1: 'meta 15% ·', chip: chipFor(re), chipText: fm(Math.abs(tot.e / T * 100 - 15)) + ' pts ' + (tot.e / T > 0.15 ? 'sobre' : 'bajo') + ' la meta', s2: fm(tot.e, 2) + ' hs · operativas ' + pc(tot.o), vs: 'vs oct: ' + fm(OCT.e) + '%' },
+        { kc: okN >= 3 ? 'g' : 'o', kv: okN >= 3 ? 'g' : 'o', label: 'Estado del área', val: okN >= 3 ? 'OK' : 'WARNING', s1: okN + ' de 4 indicadores en meta ·', chip: 'ke-c-neutral', chipText: 'regla provisoria', s2: 'a definir: regla oficial del estado', vs: 'vs oct: WARNING (misma regla)' }
+      ];
+    } else {
+      sub = 'Diciembre · parcial, del 1 al 15/12';
+      const capT = 408, rc = T / capT, ri = tot.i / T / 0.15, re = tot.e / T / 0.15;
+      hk = [
+        { kc: 'o', kv: 'o', label: 'Horas agendadas', val: fm(T, 0), s1: 'capacidad ' + capT + ' ·', chip: 'ke-c-warn', chipText: fm(rc * 100) + '% agendado', s2: 'lo que no está en el calendario no se cuenta', vs: 'vs nov: ' + fm(NOV.T, 0) + ' hs' },
+        { kc: 'o', kv: 'o', label: 'Reuniones internas', val: pc(tot.i), s1: 'meta 15% ·', chip: chipFor(ri), chipText: fm(ri * 100) + '% de la meta', s2: fm(tot.i, 2) + ' hs del total', vs: 'vs nov: ' + fm(NOV.i) + '%' },
+        { kc: 'o', kv: 'o', label: 'Reuniones externas', val: pc(tot.e), s1: 'meta 15% ·', chip: chipFor(re), chipText: fm(Math.abs(tot.e / T * 100 - 15)) + ' pts ' + (tot.e / T > 0.15 ? 'sobre' : 'bajo') + ' la meta', s2: fm(tot.e, 2) + ' hs', vs: 'vs nov: ' + fm(NOV.e) + '%' },
+        { kc: 'o', kv: 'o', label: 'Operativas', val: pc(tot.o), s1: 'del tiempo agendado', chip: 'ke-c-neutral', chipText: fm(tot.o, 2) + ' hs', s2: 'bloques CO de los calendarios', vs: 'vs nov: ' + fm(NOV.o) + '%' },
+        { kc: 'o', kv: 'o', label: 'Estado del área', val: 'PARCIAL', s1: 'calendarios ·', chip: 'ke-c-neutral', chipText: 'mes en curso', s2: 'falta el calendario de Caro y más bloques de Seba', vs: 'vs nov: WARNING' }
+      ];
+    }
+    const months = [['nov', 'Noviembre · cerrado'], ['dic', 'Diciembre · parcial']].map(m => ({ label: m[1], on: st.month === m[0], cls: st.month === m[0] ? 'on' : '', fn: () => this.setState({ month: m[0] }) }));
+    return { cards: cards, persons: persons, accts: accts, hk: hk, months: months, k: { sub: sub,  avg: aAll === null ? '—' : fm(aAll) + ' / 5', avP: aPa === null ? '—' : fm(aPa), avL: aLa === null ? '—' : fm(aLa), n: String(allP.length), who: who + ' de 6 personas', dot: lva[0], lvl: lva[1] === 'Sin datos' ? 'sin registros' : lva[1] } };
+  }
+}
+</script>
+</body>
+</html>

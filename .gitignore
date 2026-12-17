@@ -1,0 +1,14 @@
+# Paquete de skill duplicado (la carpeta skill/ ya tiene el SKILL.md)
+*.skill
+
+# Sistema / editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Secretos (nunca al repo)
+.env
+.env.*
+*.key
+credentials*.json

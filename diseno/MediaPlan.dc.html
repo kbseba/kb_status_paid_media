@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Media Plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;--ke-muted:rgba(230,230,230,.6);--ke-border:rgba(230,230,230,.07);--ke-orange:#ff700a;--ke-ok:#9dffbf;--ke-warn:#ffd88a;--ke-bad:#ffb0a0;--ke-green:#4dcc80;--ke-blue:#4fa3ff}
+@font-face{font-family:'Bitroad';src:url(/_blob/2a7f0e34c01f1305d6d253a24f96149c) format('opentype')}
+body{margin:0;background:var(--ke-bg);color:var(--ke-text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.5}
+a{color:var(--ke-orange)}a:hover{color:#ff9a4d}
+button{font-family:inherit;cursor:pointer}
+.ke-nav{position:sticky;top:0;z-index:100;background:rgba(25,25,25,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ke-border);padding:0 48px;display:flex;align-items:center;flex-wrap:wrap}
+.ke-nav-logo{padding-right:24px;border-right:1px solid var(--ke-border);margin-right:8px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.ke-nav-logo img{width:32px;height:32px;object-fit:contain}
+.ke-wm b{display:block;font-family:'Bitroad',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;line-height:1}
+.ke-wm span{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-nav-tab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 14px;color:var(--ke-muted);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.ke-nav-tab:hover{color:var(--ke-text)}.ke-nav-tab.active{color:var(--ke-orange);border-bottom-color:var(--ke-orange)}
+.ke-grow{flex:1}
+.ke-user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.ke-av{width:28px;height:28px;border-radius:50%;background:rgba(255,112,10,.15);border:1px solid rgba(255,112,10,.4);color:var(--ke-orange);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.05em}
+.ke-wrap{max-width:1360px;margin:0 auto;padding:40px 48px 56px}
+.banner{background:rgba(255,112,10,.07);border:1px solid rgba(255,112,10,.25);border-radius:10px;padding:10px 16px;font-size:12px;color:#ffb27a;margin-bottom:28px}
+.ke-pg-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding-bottom:28px;margin-bottom:36px;border-bottom:2px solid rgba(255,112,10,.25);position:relative}
+.ke-pg-header::after{content:'';position:absolute;bottom:-2px;left:0;width:80px;height:2px;background:var(--ke-orange)}
+.ke-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ke-orange);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ke-eyebrow::before{content:'';width:18px;height:2px;background:var(--ke-orange);border-radius:999px;display:inline-block}
+.ke-pg-title{font-family:'Bitroad',sans-serif;font-size:clamp(32px,4vw,54px);line-height:1;color:var(--ke-text);margin:0 0 10px;font-weight:400}
+.ke-pg-title span{color:var(--ke-orange)}
+.ke-pg-sub{font-size:13px;color:var(--ke-muted);max-width:660px}
+.ke-pg-stat{text-align:right}.ke-pg-stat-val{font-family:'Bitroad',sans-serif;font-size:36px;color:var(--ke-orange);line-height:1}
+.ke-pg-stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ke-kc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden}
+.ke-kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ke-orange)}
+.ke-kc.g::before{background:var(--ke-green)}.ke-kc.o::before{background:var(--ke-warn)}.ke-kc.r::before{background:var(--ke-bad)}
+.ke-kl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ke-muted);margin-bottom:8px}
+.ke-kv{font-family:'Bitroad',sans-serif;font-size:34px;line-height:1;color:var(--ke-orange)}
+.ke-kv.g{color:var(--ke-green)}.ke-kv.o{color:var(--ke-warn)}.ke-kv.w{color:var(--ke-text)}
+.ke-ks{font-size:11px;color:var(--ke-muted);margin-top:6px}
+.ke-block{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.ke-block-top{height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.scroll{overflow-x:auto}
+.ke-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid;white-space:nowrap}
+.ke-c-ok{color:var(--ke-green);background:rgba(77,204,128,.08);border-color:rgba(77,204,128,.3)}
+.ke-c-warn{color:var(--ke-warn);background:rgba(255,216,138,.08);border-color:rgba(255,216,138,.3)}
+.ke-c-danger{color:var(--ke-bad);background:rgba(224,90,58,.08);border-color:rgba(224,90,58,.3)}
+.ke-c-accent{color:var(--ke-orange);background:rgba(255,112,10,.07);border-color:rgba(255,112,10,.25)}
+.ke-c-neutral{color:var(--ke-muted);background:rgba(255,255,255,.04);border-color:var(--ke-border)}
+.ke-alert{background:var(--ke-card);border:1px solid rgba(255,216,138,.18);border-left:3px solid var(--ke-warn);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:20px;font-size:13px;color:rgba(230,230,230,.75);line-height:1.7}
+.ke-sec-head{display:flex;align-items:center;gap:10px;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ke-border);flex-wrap:wrap}
+.ke-sec-line{width:20px;height:2px;background:var(--ke-orange);border-radius:999px}
+.ke-sec-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);flex:1}
+.ke-sec-pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.05em;background:rgba(255,112,10,.12);color:var(--ke-orange)}
+.ke-footer{padding:28px 48px;border-top:1px solid var(--ke-border);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ke-muted);letter-spacing:.12em;text-transform:uppercase}
+.ke-pg-sub.sm{margin-top:12px;font-size:12px}
+
+.mp{display:grid;grid-template-columns:minmax(170px,1.5fr) 90px repeat(2,minmax(110px,1fr)) minmax(130px,1.1fr) 80px 90px minmax(170px,1fr);align-items:center;border-bottom:1px solid rgba(230,230,230,.05);padding:10px 18px;gap:8px;min-width:980px}
+.mp.hd{background:var(--ke-header);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted)}
+.mp .nm{font-weight:600}.mp .mu{color:var(--ke-muted);font-size:12px}
+.mp .nu{font-family:'Bitroad',sans-serif;font-size:15px}.mp .nu.e{color:#6f6f6f}
+.ld{margin-bottom:20px}.ldi{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 24px}
+.ldt{font-family:'Bitroad',sans-serif;font-size:24px;line-height:1.1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ke-orange);color:#191919;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border-radius:10px}
+.btn:hover{background:#ff8a35;color:#191919}
+.mp.tt{background:rgba(255,112,10,.04);border-top:1px solid rgba(255,112,10,.15);font-family:'Bitroad',sans-serif;font-size:15px}
+</style>
+</helmet>
+<nav class="ke-nav"><div class="ke-nav-logo"><img src="/_blob/b8078286d888d33330c494369f823868" alt="Krab-e"><div class="ke-wm"><b>KRAB-E</b><span>Hub Paid Media</span></div></div>
+<a class="ke-nav-tab" href="Main.dc.html">Hub</a><a class="ke-nav-tab" href="Gantt.dc.html">Gantt</a><a class="ke-nav-tab active" href="MediaPlan.dc.html">Media Plan</a><a class="ke-nav-tab" href="Equipo.dc.html">Clima del equipo</a><a class="ke-nav-tab" href="https://l10.krab-e.space/" target="_blank" rel="noopener">KB Status ↗</a>
+<div class="ke-grow"></div><div class="ke-user"><div class="ke-av">BO</div>Boni</div></nav>
+<div class="ke-wrap">
+<div class="banner">PROTOTIPO · Cuentas, tiers, responsables, horas y media plan de noviembre son reales (hojas del equipo). Lo marcado como "ejemplo" son valores de prueba.</div>
+<div class="ke-pg-header"><div><div class="ke-eyebrow">Planificación · Paid Media</div><h1 class="ke-pg-title">MEDIA PLAN<br><span>NOVIEMBRE 2026</span></h1><div class="ke-pg-sub">Plan de cada cuenta leído de la planilla database general, la misma que alimenta el KB Status. El de diciembre aparece acá cuando se cargue (envío el 25/11).</div></div>
+<div class="ke-pg-stat"><div class="ke-pg-stat-val">15 / 20</div><div class="ke-pg-stat-lbl">cuentas con plan cargado</div></div></div>
+<div class="ke-block ld"><div class="ke-block-top"></div><div class="ldi"><div><div class="ke-kl" style="margin-bottom:6px">Carga de database</div><div class="ldt">Cargá el plan del mes en la planilla</div><div class="ke-pg-sub" style="max-width:560px;margin-top:4px">Inversión Meta y Google, objetivo de facturación, órdenes y ACOS límite de cada cuenta. Lo que cargues ahí se refleja en esta página.</div></div><a class="btn" href="https://docs.google.com/spreadsheets/d/1vdjqvFH1zHujLuToai9pngtrBKwTeioqQvSDtKcABxU/edit" target="_blank" rel="noopener">Abrir planilla ↗</a></div></div>
+<div class="ke-grid-auto">
+<div class="ke-kc"><div class="ke-kl">Inversión Meta</div><div class="ke-kv">{{k.meta}}</div><div class="ke-ks">suma del plan de noviembre</div></div>
+<div class="ke-kc"><div class="ke-kl">Inversión Google</div><div class="ke-kv">{{k.goog}}</div><div class="ke-ks">suma del plan de noviembre</div></div>
+<div class="ke-kc"><div class="ke-kl">Objetivo de facturación</div><div class="ke-kv">{{k.fact}}</div><div class="ke-ks">suma de las cuentas con plan</div></div>
+<div class="ke-kc o"><div class="ke-kl">Sin cargar</div><div class="ke-kv o">5</div><div class="ke-ks">1 sin objetivo · 4 sin fila en la planilla</div></div>
+</div>
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Plan por cuenta</span><span class="ke-sec-pill">Noviembre 2026</span></div>
+<div class="ke-block scroll"><div class="ke-block-top"></div>
+<div class="mp hd"><div>Cuenta</div><div>Estrategia</div><div>Inv. Meta</div><div>Inv. Google</div><div>Obj. facturación</div><div>Órdenes</div><div>ACOS límite</div><div>Estado</div></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div class="mp"><div class="nm">{{r.name}}</div><div class="mu">{{r.est}}</div><div class="nu {{r.e1}}">{{r.meta}}</div><div class="nu {{r.e2}}">{{r.goog}}</div><div class="nu {{r.e3}}">{{r.fact}}</div><div class="nu {{r.e4}}">{{r.ord}}</div><div class="nu {{r.e5}}">{{r.acos}}</div><div><span class="ke-chip {{r.cls}}">{{r.st}}</span></div></div></sc-for>
+<div class="mp tt"><div>Total</div><div></div><div>{{k.meta}}</div><div>{{k.goog}}</div><div>{{k.fact}}</div><div></div><div></div><div></div></div>
+</div>
+<div class="ke-alert"><b>Para revisar en la planilla:</b> The Ann Wagner tiene solo el ACOS cargado, sin inversión ni objetivo (coincide con el "sin objetivo" del KB Status). UMMA, White Carrot, ArteBA y Pucheta Paz no tienen fila de noviembre. A Famusic le falta el analista. Garzón García no tiene inversión en Google. Y varias celdas están cargadas como texto con puntos de miles ("34.875.000") en vez de números, así que el hub tiene que normalizarlas al leer.</div>
+</div>
+<div class="ke-footer"><img src="/_blob/b8078286d888d33330c494369f823868" alt="" style="width:28px;height:28px;object-fit:contain;opacity:.7"><div>Hub Paid Media · Krab-e · Prototipo</div><img src="/_blob/7dc53f1a5241ee491c6b201d4e996e53" alt="" style="width:32px;height:32px;object-fit:contain;opacity:.2"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+const ROWS = [{"n":"Legión Extranjera","est":"Camila","meta":10762587,"goog":1195843,"fact":600600000,"ord":null,"acos":1.5,"st":"ok"},{"n":"Queen Juana","est":"Camila","meta":7491676,"goog":1872920,"fact":36240317,"ord":null,"acos":30.0,"st":"ok"},{"n":"Regina","est":"Camila","meta":31700000,"goog":6855910,"fact":368594974,"ord":null,"acos":10.0,"st":"ok"},{"n":"Wanama Kids","est":"Camila","meta":4866857,"goog":3244571,"fact":180090000,"ord":null,"acos":5.0,"st":"ok"},{"n":"Lucky Brand","est":"Sebas","meta":1105920,"goog":276480,"fact":5823884,"ord":41,"acos":24.0,"st":"ok"},{"n":"Oxford Polo","est":"Sebas","meta":5038196,"goog":2712875,"fact":90894857,"ord":536,"acos":10.0,"st":"ok"},{"n":"Cabrales","est":"Facu","meta":4250000,"goog":750000,"fact":145200000,"ord":1409,"acos":3.5,"st":"ok"},{"n":"Colombraro","est":"Facu","meta":2465753,"goog":2580000,"fact":117343103,"ord":856,"acos":4.3,"st":"ok"},{"n":"El Burgues","est":"Facu","meta":19200000,"goog":12800000,"fact":230000000,"ord":964,"acos":13.9,"st":"ok"},{"n":"Garzón García","est":"Facu","meta":4800001,"goog":null,"fact":32000006,"ord":201,"acos":15.0,"st":"ok"},{"n":"Marian Todo Organizado","est":"Facu","meta":34875000,"goog":11625000,"fact":310000000,"ord":1057,"acos":15.0,"st":"ok"},{"n":"Famusic","est":"Santi","meta":1254000,"goog":1026000,"fact":57000000,"ord":500,"acos":4.0,"st":"ok"},{"n":"Rey Ferretero","est":"Santi","meta":43008,"goog":28672,"fact":896000,"ord":260,"acos":8.0,"st":"ok"},{"n":"Riera Golf","est":"Santi","meta":2019600,"goog":1496400,"fact":58600000,"ord":120,"acos":6.0,"st":"ok"},{"n":"Tienda Mi Pañal","est":"Santi","meta":559020,"goog":372680,"fact":16940000,"ord":200,"acos":5.0,"st":"ok"},{"n":"The Ann Wagner","est":"Camila","meta":null,"goog":null,"fact":null,"ord":null,"acos":10.0,"st":"noobj"},{"n":"ArteBA","est":"Camila","meta":null,"goog":null,"fact":null,"ord":null,"acos":null,"st":"miss"},{"n":"Pucheta Paz","est":"Camila","meta":null,"goog":null,"fact":null,"ord":null,"acos":null,"st":"miss"},{"n":"White Carrot","est":"Camila","meta":null,"goog":null,"fact":null,"ord":null,"acos":null,"st":"miss"},{"n":"UMMA","est":"Facu","meta":null,"goog":null,"fact":null,"ord":null,"acos":null,"st":"miss"}];
+const money = (v) => { if (v === null) return '—'; if (v >= 1000000) return '$' + (v / 1000000).toFixed(1).replace('.', ',') + ' M'; if (v >= 1000) return '$' + Math.round(v / 1000) + ' K'; return '$' + v; };
+class Component extends DCLogic {
+  renderVals() {
+    const sum = (k) => ROWS.reduce((s, r) => s + (r[k] || 0), 0);
+    const ST = { ok: ['Cargado', 'ke-c-ok'], noobj: ['Sin objetivo', 'ke-c-warn'], miss: ['No está en la planilla', 'ke-c-danger'] };
+    const rows = ROWS.map(r => ({
+      name: r.n, est: r.est, meta: money(r.meta), goog: money(r.goog), fact: money(r.fact),
+      ord: r.ord === null ? '—' : String(r.ord), acos: r.acos === null ? '—' : String(r.acos).replace('.', ',') + '%',
+      e1: r.meta === null ? 'e' : '', e2: r.goog === null ? 'e' : '', e3: r.fact === null ? 'e' : '', e4: r.ord === null ? 'e' : '', e5: r.acos === null ? 'e' : '',
+      st: ST[r.st][0], cls: ST[r.st][1]
+    }));
+    return { rows: rows, k: { meta: money(sum('meta')), goog: money(sum('goog')), fact: money(sum('fact')) } };
+  }
+}
+</script>
+</body>
+</html>

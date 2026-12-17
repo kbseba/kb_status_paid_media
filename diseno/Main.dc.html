@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hub Paid Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;--ke-muted:rgba(230,230,230,.6);--ke-border:rgba(230,230,230,.07);--ke-orange:#ff700a;--ke-ok:#9dffbf;--ke-warn:#ffd88a;--ke-bad:#ffb0a0;--ke-green:#4dcc80;--ke-blue:#4fa3ff}
+@font-face{font-family:'Bitroad';src:url(/_blob/2a7f0e34c01f1305d6d253a24f96149c) format('opentype')}
+body{margin:0;background:var(--ke-bg);color:var(--ke-text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.5}
+a{color:var(--ke-orange)}a:hover{color:#ff9a4d}
+button{font-family:inherit;cursor:pointer}
+.ke-nav{position:sticky;top:0;z-index:100;background:rgba(25,25,25,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ke-border);padding:0 48px;display:flex;align-items:center;flex-wrap:wrap}
+.ke-nav-logo{padding-right:24px;border-right:1px solid var(--ke-border);margin-right:8px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.ke-nav-logo img{width:32px;height:32px;object-fit:contain}
+.ke-wm b{display:block;font-family:'Bitroad',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;line-height:1}
+.ke-wm span{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-nav-tab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 14px;color:var(--ke-muted);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.ke-nav-tab:hover{color:var(--ke-text)}.ke-nav-tab.active{color:var(--ke-orange);border-bottom-color:var(--ke-orange)}
+.ke-grow{flex:1}
+.ke-user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.ke-av{width:28px;height:28px;border-radius:50%;background:rgba(255,112,10,.15);border:1px solid rgba(255,112,10,.4);color:var(--ke-orange);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.05em}
+.ke-wrap{max-width:1360px;margin:0 auto;padding:40px 48px 56px}
+.banner{background:rgba(255,112,10,.07);border:1px solid rgba(255,112,10,.25);border-radius:10px;padding:10px 16px;font-size:12px;color:#ffb27a;margin-bottom:28px}
+.ke-pg-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding-bottom:28px;margin-bottom:36px;border-bottom:2px solid rgba(255,112,10,.25);position:relative}
+.ke-pg-header::after{content:'';position:absolute;bottom:-2px;left:0;width:80px;height:2px;background:var(--ke-orange)}
+.ke-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ke-orange);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ke-eyebrow::before{content:'';width:18px;height:2px;background:var(--ke-orange);border-radius:999px;display:inline-block}
+.ke-pg-title{font-family:'Bitroad',sans-serif;font-size:clamp(32px,4vw,54px);line-height:1;color:var(--ke-text);margin:0 0 10px;font-weight:400}
+.ke-pg-title span{color:var(--ke-orange)}
+.ke-pg-sub{font-size:13px;color:var(--ke-muted);max-width:660px}
+.ke-pg-stat{text-align:right}.ke-pg-stat-val{font-family:'Bitroad',sans-serif;font-size:36px;color:var(--ke-orange);line-height:1}
+.ke-pg-stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ke-kc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden}
+.ke-kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ke-orange)}
+.ke-kc.g::before{background:var(--ke-green)}.ke-kc.o::before{background:var(--ke-warn)}.ke-kc.r::before{background:var(--ke-bad)}
+.ke-kl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ke-muted);margin-bottom:8px}
+.ke-kv{font-family:'Bitroad',sans-serif;font-size:34px;line-height:1;color:var(--ke-orange)}
+.ke-kv.g{color:var(--ke-green)}.ke-kv.o{color:var(--ke-warn)}.ke-kv.w{color:var(--ke-text)}
+.ke-ks{font-size:11px;color:var(--ke-muted);margin-top:6px}
+.ke-block{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.ke-block-top{height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.scroll{overflow-x:auto}
+.ke-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid;white-space:nowrap}
+.ke-c-ok{color:var(--ke-green);background:rgba(77,204,128,.08);border-color:rgba(77,204,128,.3)}
+.ke-c-warn{color:var(--ke-warn);background:rgba(255,216,138,.08);border-color:rgba(255,216,138,.3)}
+.ke-c-danger{color:var(--ke-bad);background:rgba(224,90,58,.08);border-color:rgba(224,90,58,.3)}
+.ke-c-accent{color:var(--ke-orange);background:rgba(255,112,10,.07);border-color:rgba(255,112,10,.25)}
+.ke-c-neutral{color:var(--ke-muted);background:rgba(255,255,255,.04);border-color:var(--ke-border)}
+.ke-alert{background:var(--ke-card);border:1px solid rgba(255,216,138,.18);border-left:3px solid var(--ke-warn);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:20px;font-size:13px;color:rgba(230,230,230,.75);line-height:1.7}
+.ke-sec-head{display:flex;align-items:center;gap:10px;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ke-border);flex-wrap:wrap}
+.ke-sec-line{width:20px;height:2px;background:var(--ke-orange);border-radius:999px}
+.ke-sec-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);flex:1}
+.ke-sec-pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.05em;background:rgba(255,112,10,.12);color:var(--ke-orange)}
+.ke-footer{padding:28px 48px;border-top:1px solid var(--ke-border);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ke-muted);letter-spacing:.12em;text-transform:uppercase}
+.ke-pg-sub.sm{margin-top:12px;font-size:12px}
+
+.hero{padding:8px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--ke-card);border:1px solid var(--ke-border);border-radius:14px;padding:22px 24px;text-decoration:none;color:var(--ke-text);position:relative;overflow:hidden;min-height:220px}
+.tile::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.tile:hover{border-color:rgba(255,112,10,.45)}
+.tk{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-orange)}
+.tt{font-family:'Bitroad',sans-serif;font-size:26px;line-height:1.05}
+.td{font-size:13px;color:var(--ke-muted);flex:1}
+.ts{font-size:12px;color:var(--ke-text);border-top:1px solid var(--ke-border);padding-top:12px}
+.ta{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ke-orange);display:flex;justify-content:space-between}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ke-card);border:1px solid var(--ke-border);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ke-text);font-size:13px;font-weight:600}
+.lk:hover{border-color:rgba(255,112,10,.45)}.lk small{display:block;color:var(--ke-muted);font-size:11px;font-weight:400}
+</style>
+</helmet>
+<nav class="ke-nav"><div class="ke-nav-logo"><img src="/_blob/b8078286d888d33330c494369f823868" alt="Krab-e"><div class="ke-wm"><b>KRAB-E</b><span>Hub Paid Media</span></div></div>
+<a class="ke-nav-tab active" href="Main.dc.html">Hub</a><a class="ke-nav-tab" href="Gantt.dc.html">Gantt</a><a class="ke-nav-tab" href="MediaPlan.dc.html">Media Plan</a><a class="ke-nav-tab" href="Equipo.dc.html">Clima del equipo</a><a class="ke-nav-tab" href="https://l10.krab-e.space/" target="_blank" rel="noopener">KB Status ↗</a>
+<div class="ke-grow"></div><div class="ke-user"><div class="ke-av">BO</div>Boni</div></nav>
+<div class="ke-wrap">
+<div class="banner">PROTOTIPO · Cuentas, tiers, responsables, horas y media plan de noviembre son reales (hojas del equipo). Lo marcado como "ejemplo" son valores de prueba.</div>
+<div class="hero"><div class="ke-eyebrow">Hub Paid Media</div><h1 class="ke-pg-title">Bienvenido,<br><span>Boni</span></h1><div class="ke-pg-sub">Un solo acceso para el Gantt, el Media Plan, el clima del equipo y el KB Status de Paid Media.</div></div>
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Paid Media · Noviembre 2026</span></div>
+<div class="tiles">
+<a class="tile" href="Gantt.dc.html"><div class="tk">Cronograma</div><div class="tt">Gantt Mensual</div><div class="td">Reportes al cliente, cierres, envío de media plan y pedido de piezas, con fecha exacta y tilde por cuenta.</div><div class="ts">Dic: 4 hitos · 2 atrasados</div><div class="ta"><span>Abrir</span><span>→</span></div></a>
+<a class="tile" href="https://l10.krab-e.space/" target="_blank" rel="noopener"><div class="tk">Salud del área</div><div class="tt">KB Status</div><div class="td">Facturación, inversión Meta y Google, ACOS/ROAS y estado por cuenta. Lo mantiene el equipo de data.</div><div class="ts">17 cuentas · 7 en objetivo · 3 críticos</div><div class="ta"><span>Abrir</span><span>↗</span></div></a>
+<a class="tile" href="MediaPlan.dc.html"><div class="tk">Planificación</div><div class="tt">Media Plan</div><div class="td">Inversión Meta y Google, objetivo de facturación y ACOS límite de cada cuenta, leídos de la planilla database general.</div><div class="ts">15 con plan · 1 sin objetivo · 4 sin cargar</div><div class="ta"><span>Abrir</span><span>→</span></div></a>
+<a class="tile" href="Equipo.dc.html"><div class="tk">Equipo</div><div class="tt">Clima del equipo</div><div class="td">Semáforo personal y laboral por persona, cuentas a cargo, tier y horas internas, externas y operativas.</div><div class="ts">Horas nov 850 / 890 · dic parcial</div><div class="ta"><span>Abrir</span><span>→</span></div></a>
+</div>
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Accesos del equipo</span></div>
+<div class="links">
+<a class="lk" href="https://docs.google.com/spreadsheets/d/1vdjqvFH1zHujLuToai9pngtrBKwTeioqQvSDtKcABxU/edit" target="_blank" rel="noopener"><span>Database general<small>Objetivos de inversión, facturación y ACOS</small></span><span>↗</span></a>
+</div>
+</div>
+<div class="ke-footer"><img src="/_blob/b8078286d888d33330c494369f823868" alt="" style="width:28px;height:28px;object-fit:contain;opacity:.7"><div>Hub Paid Media · Krab-e · Prototipo</div><img src="/_blob/7dc53f1a5241ee491c6b201d4e996e53" alt="" style="width:32px;height:32px;object-fit:contain;opacity:.2"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gantt mensual</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;--ke-muted:rgba(230,230,230,.6);--ke-border:rgba(230,230,230,.07);--ke-orange:#ff700a;--ke-ok:#9dffbf;--ke-warn:#ffd88a;--ke-bad:#ffb0a0;--ke-green:#4dcc80;--ke-blue:#4fa3ff}
+@font-face{font-family:'Bitroad';src:url(/_blob/2a7f0e34c01f1305d6d253a24f96149c) format('opentype')}
+body{margin:0;background:var(--ke-bg);color:var(--ke-text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.5}
+a{color:var(--ke-orange)}a:hover{color:#ff9a4d}
+button{font-family:inherit;cursor:pointer}
+.ke-nav{position:sticky;top:0;z-index:100;background:rgba(25,25,25,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ke-border);padding:0 48px;display:flex;align-items:center;flex-wrap:wrap}
+.ke-nav-logo{padding-right:24px;border-right:1px solid var(--ke-border);margin-right:8px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.ke-nav-logo img{width:32px;height:32px;object-fit:contain}
+.ke-wm b{display:block;font-family:'Bitroad',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;line-height:1}
+.ke-wm span{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-nav-tab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 14px;color:var(--ke-muted);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.ke-nav-tab:hover{color:var(--ke-text)}.ke-nav-tab.active{color:var(--ke-orange);border-bottom-color:var(--ke-orange)}
+.ke-grow{flex:1}
+.ke-user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.ke-av{width:28px;height:28px;border-radius:50%;background:rgba(255,112,10,.15);border:1px solid rgba(255,112,10,.4);color:var(--ke-orange);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.05em}
+.ke-wrap{max-width:1360px;margin:0 auto;padding:40px 48px 56px}
+.banner{background:rgba(255,112,10,.07);border:1px solid rgba(255,112,10,.25);border-radius:10px;padding:10px 16px;font-size:12px;color:#ffb27a;margin-bottom:28px}
+.ke-pg-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding-bottom:28px;margin-bottom:36px;border-bottom:2px solid rgba(255,112,10,.25);position:relative}
+.ke-pg-header::after{content:'';position:absolute;bottom:-2px;left:0;width:80px;height:2px;background:var(--ke-orange)}
+.ke-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ke-orange);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ke-eyebrow::before{content:'';width:18px;height:2px;background:var(--ke-orange);border-radius:999px;display:inline-block}
+.ke-pg-title{font-family:'Bitroad',sans-serif;font-size:clamp(32px,4vw,54px);line-height:1;color:var(--ke-text);margin:0 0 10px;font-weight:400}
+.ke-pg-title span{color:var(--ke-orange)}
+.ke-pg-sub{font-size:13px;color:var(--ke-muted);max-width:660px}
+.ke-pg-stat{text-align:right}.ke-pg-stat-val{font-family:'Bitroad',sans-serif;font-size:36px;color:var(--ke-orange);line-height:1}
+.ke-pg-stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ke-muted);margin-top:4px}
+.ke-grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ke-kc{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden}
+.ke-kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ke-orange)}
+.ke-kc.g::before{background:var(--ke-green)}.ke-kc.o::before{background:var(--ke-warn)}.ke-kc.r::before{background:var(--ke-bad)}
+.ke-kl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ke-muted);margin-bottom:8px}
+.ke-kv{font-family:'Bitroad',sans-serif;font-size:34px;line-height:1;color:var(--ke-orange)}
+.ke-kv.g{color:var(--ke-green)}.ke-kv.o{color:var(--ke-warn)}.ke-kv.w{color:var(--ke-text)}
+.ke-ks{font-size:11px;color:var(--ke-muted);margin-top:6px}
+.ke-block{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.ke-block-top{height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06))}
+.scroll{overflow-x:auto}
+.ke-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid;white-space:nowrap}
+.ke-c-ok{color:var(--ke-green);background:rgba(77,204,128,.08);border-color:rgba(77,204,128,.3)}
+.ke-c-warn{color:var(--ke-warn);background:rgba(255,216,138,.08);border-color:rgba(255,216,138,.3)}
+.ke-c-danger{color:var(--ke-bad);background:rgba(224,90,58,.08);border-color:rgba(224,90,58,.3)}
+.ke-c-accent{color:var(--ke-orange);background:rgba(255,112,10,.07);border-color:rgba(255,112,10,.25)}
+.ke-c-neutral{color:var(--ke-muted);background:rgba(255,255,255,.04);border-color:var(--ke-border)}
+.ke-alert{background:var(--ke-card);border:1px solid rgba(255,216,138,.18);border-left:3px solid var(--ke-warn);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:20px;font-size:13px;color:rgba(230,230,230,.75);line-height:1.7}
+.ke-sec-head{display:flex;align-items:center;gap:10px;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ke-border);flex-wrap:wrap}
+.ke-sec-line{width:20px;height:2px;background:var(--ke-orange);border-radius:999px}
+.ke-sec-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ke-muted);flex:1}
+.ke-sec-pill{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.05em;background:rgba(255,112,10,.12);color:var(--ke-orange)}
+.ke-footer{padding:28px 48px;border-top:1px solid var(--ke-border);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ke-muted);letter-spacing:.12em;text-transform:uppercase}
+.ke-pg-sub.sm{margin-top:12px;font-size:12px}
+
+.tl{display:grid;grid-template-columns:260px 1fr;border-bottom:1px solid rgba(230,230,230,.05)}
+.tl .lab{padding:12px 18px;font-size:13px;border-right:1px solid var(--ke-border)}
+.tl .lab small{display:block;color:var(--ke-muted);font-size:11px}
+.days{position:relative;display:grid;grid-template-columns:repeat(31,minmax(0,1fr));align-items:center;min-height:56px;min-width:720px}
+.wk{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ke-muted);padding:10px 0;text-align:center;border-left:1px solid var(--ke-border)}
+.today{grid-row:1;border-left:2px solid var(--ke-orange);align-self:stretch;margin-left:50%}
+.mk{grid-row:1;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:0 1px}
+.mk.ok{background:var(--ke-green);color:#191919}.mk.bad{background:var(--ke-bad);color:#191919}.mk.hoy{background:var(--ke-orange);color:#191919}.mk.nx{background:#3a3a3a;color:var(--ke-text)}
+.mx{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(130px,1.1fr) repeat(4,minmax(86px,.7fr));align-items:center;border-bottom:1px solid rgba(230,230,230,.05);padding:6px 18px;gap:6px;min-width:640px}
+.mx.hd{background:var(--ke-header);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);padding:10px 18px}
+.mx.ft{background:rgba(255,112,10,.04);border-top:1px solid rgba(255,112,10,.15);font-family:'Bitroad',sans-serif;font-size:14px}
+.mx .nm{font-weight:600}.mx .rs{font-size:12px;color:var(--ke-muted)}
+.cell{width:34px;height:34px;border-radius:8px;border:1px solid rgba(230,230,230,.15);background:#262626;color:transparent;font-size:15px;font-weight:700;justify-self:center}
+.cell.on{background:rgba(77,204,128,.18);border-color:var(--ke-green);color:var(--ke-green)}
+.cell:hover{border-color:var(--ke-orange)}.cell.auto,.cell:disabled{cursor:default;opacity:1}.cell.auto:hover{border-color:rgba(230,230,230,.15)}.cell.on.auto:hover{border-color:var(--ke-green)}
+.cell.on.lt{background:rgba(255,216,138,.16);border-color:var(--ke-warn);color:var(--ke-warn)}
+.mtabs{display:flex;gap:8px;margin-bottom:12px}
+.mt{background:transparent;border:1px solid rgba(230,230,230,.15);border-radius:8px;color:var(--ke-muted);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px 16px}
+.mt.on{background:var(--ke-orange);border-color:var(--ke-orange);color:#191919}
+.fl{display:flex;gap:8px;flex-wrap:wrap}
+.fb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1px solid rgba(230,230,230,.15);background:transparent;color:var(--ke-muted)}
+.fb.on{background:rgba(255,112,10,.12);border-color:var(--ke-orange);color:var(--ke-orange)}
+</style>
+</helmet>
+<nav class="ke-nav"><div class="ke-nav-logo"><img src="/_blob/b8078286d888d33330c494369f823868" alt="Krab-e"><div class="ke-wm"><b>KRAB-E</b><span>Hub Paid Media</span></div></div>
+<a class="ke-nav-tab" href="Main.dc.html">Hub</a><a class="ke-nav-tab active" href="Gantt.dc.html">Gantt</a><a class="ke-nav-tab" href="MediaPlan.dc.html">Media Plan</a><a class="ke-nav-tab" href="Equipo.dc.html">Clima del equipo</a><a class="ke-nav-tab" href="https://l10.krab-e.space/" target="_blank" rel="noopener">KB Status ↗</a>
+<div class="ke-grow"></div><div class="ke-user"><div class="ke-av">BO</div>Boni</div></nav>
+<div class="ke-wrap">
+<div class="banner">PROTOTIPO · Cuentas, tiers, responsables, horas y media plan de noviembre son reales (hojas del equipo). Lo marcado como "ejemplo" son valores de prueba.</div>
+<div class="ke-pg-header"><div><div class="ke-eyebrow">Cronograma · Paid Media</div><h1 class="ke-pg-title">GANTT<br><span>{{title}}</span></h1><div class="ke-pg-sub">Cada hito tiene su fecha. Cada analista tilda sus cuentas. El estado del hito se calcula solo. {{sub}}</div></div>
+<div class="ke-pg-stat"><div class="ke-pg-stat-val">{{kpi.late}}</div><div class="ke-pg-stat-lbl">hitos atrasados</div></div></div>
+<div class="mtabs"><sc-for list="{{months}}" as="m" hint-placeholder-count="2"><button class="mt {{m.cls}}" onClick="{{m.fn}}" aria-pressed="{{m.on}}">{{m.label}}</button></sc-for></div>
+<div class="ke-grid-auto">
+<sc-for list="{{hitos}}" as="h" hint-placeholder-count="4"><div class="ke-kc"><div class="ke-kl">{{h.date}}</div><div class="ke-kv" style="font-size:22px;color:#e6e6e6;line-height:1.15">{{h.name}}</div><div class="ke-ks">{{h.done}} de {{h.total}} cuentas · <span class="ke-chip {{h.cls}}">{{h.status}}</span></div><div class="ke-ks" style="margin-top:2px">{{h.tag}}</div></div></sc-for>
+</div>
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Calendario del mes</span></div>
+<div class="ke-block scroll"><div class="ke-block-top"></div><div style="min-width:980px">
+<div class="tl"><div class="lab" style="padding-top:18px">Hito</div><div class="days">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="5"><div class="wk" style="grid-column:{{w.col}}">{{w.label}}</div></sc-for></div></div></div>
+<sc-for list="{{hitos}}" as="h" hint-placeholder-count="4"><div class="tl"><div class="lab">{{h.name}}<small>{{h.date}}</small></div><div class="days"><div class="today" style="grid-column:{{today}}"></div><div class="mk {{h.mk}}" style="grid-column:{{h.col}}">{{h.day}}</div></div></div></sc-for>
+</div></div>
+<div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Cumplimiento por cuenta</span><div class="fl">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button class="fb {{f.cls}}" onClick="{{f.fn}}" aria-pressed="{{f.on}}">{{f.name}}</button></sc-for></div></div>
+<div class="ke-block scroll"><div class="ke-block-top"></div>
+<div class="mx hd"><div>Cuenta</div><div>Estrategia · Implementación</div><sc-for list="{{hitos}}" as="h" hint-placeholder-count="4"><div style="text-align:center">{{h.short}}<br><span style="font-weight:400;letter-spacing:0;text-transform:none;font-size:10px">{{h.tag}}</span></div></sc-for></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div class="mx"><div class="nm">{{r.name}}</div><div class="rs">{{r.est}} · {{r.imp}}</div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><button class="cell {{c.cls}}" onClick="{{c.fn}}" disabled="{{c.dis}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}">✓</button></sc-for></div></sc-for>
+<div class="mx ft"><div>Total</div><div></div><sc-for list="{{foot}}" as="t" hint-placeholder-count="4"><div style="text-align:center">{{t}}</div></sc-for></div>
+</div>
+<div class="ke-pg-sub sm">La carga del KB Status vence el día 1 y la tildan los analistas. Los reportes enviados vencen el día 10 y se tildan solos desde Gmail: en amarillo, los que salieron después del plazo. El media plan vence el 25 y se tilda solo con el asunto «Media Plan + mes + cliente» (con copia a Emilio). En noviembre el media plan de diciembre figura enviado por todas las cuentas, confirmado por Boni. El pedido de piezas lo tildan los analistas.</div>
+</div>
+<div class="ke-footer"><img src="/_blob/b8078286d888d33330c494369f823868" alt="" style="width:28px;height:28px;object-fit:contain;opacity:.7"><div>Hub Paid Media · Krab-e · Prototipo</div><img src="/_blob/7dc53f1a5241ee491c6b201d4e996e53" alt="" style="width:32px;height:32px;object-fit:contain;opacity:.2"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+const ALL = 'ALL';
+const MONTHS = {
+  nov: { title: 'NOVIEMBRE 2026', sub: 'Mes cerrado. Hoy es 30/11.', today: 30, m: 11,
+    weeks: [['1 / span 1', '1'], ['2 / span 7', 'Sem 1 · 2–8'], ['9 / span 7', 'Sem 2 · 9–15'], ['16 / span 7', 'Sem 3 · 16–22'], ['23 / span 7', 'Sem 4 · 23–29'], ['30 / span 2', '30']],
+    hitos: [
+      { id: 'kb', name: 'Carga de KB Status', short: 'Carga KB Status', day: 1, auto: false },
+      { id: 'rep', name: 'Reportes enviados (mes anterior)', short: 'Reportes', day: 10, auto: true, pending: true, tag: 'automático · Gmail · desde dic' },
+      { id: 'mp', name: 'Envío de Media Plan diciembre', short: 'Media Plan dic', day: 25, auto: true, tag: 'automático · Gmail · todos enviados' },
+      { id: 'piezas', name: 'Pedido de piezas', short: 'Pedido piezas', day: 27, auto: false }
+    ],
+    auto: { rep: {}, mp: ALL } },
+  dic: { title: 'DICIEMBRE 2026', sub: 'Mes en curso. Hoy es 16/12.', today: 16, m: 12,
+    weeks: [['1 / span 6', 'Sem 1 · 1–6'], ['7 / span 7', 'Sem 2 · 7–13'], ['14 / span 7', 'Sem 3 · 14–20'], ['21 / span 7', 'Sem 4 · 21–27'], ['28 / span 4', 'Sem 5 · 28–31']],
+    hitos: [
+      { id: 'kb', name: 'Carga de KB Status', short: 'Carga KB Status', day: 1, auto: false },
+      { id: 'rep', name: 'Reportes enviados (noviembre)', short: 'Reportes nov', day: 10, auto: true, tag: 'automático · Gmail · 4 enviados tarde' },
+      { id: 'mp', name: 'Envío de Media Plan enero', short: 'Media Plan ene', day: 25, auto: true, tag: 'automático · Gmail' },
+      { id: 'piezas', name: 'Pedido de piezas', short: 'Pedido piezas', day: 27, auto: false }
+    ],
+    auto: { rep: { 'Rey Ferretero': '1/12', 'Colombraro': '2/12', 'Regina': '3/12', 'Lucky Brand': '9/12', 'Oxford Polo': '9/12', 'El Burgues': '11/12', 'Tienda Mi Pañal': '14/12', 'UMMA': '16/12', 'Marian Todo Organizado': '16/12', 'ArteBA': 'ok', 'Garzón García': 'ok' }, mp: {} } }
+};
+const ACC = [["Regina","Camila","Caro"],["Legión Extranjera","Camila","Santi"],["Wanama Kids","Camila","Caro"],["White Carrot","Camila","Santi"],["The Ann Wagner","Camila","Santi"],["ArteBA","Camila","Caro"],["Queen Juana","Camila","Santi"],["Pucheta Paz","Camila","Santi"],["Oxford Polo","Sebas","Caro"],["Lucky Brand","Sebas","Caro"],["UMMA","Facu","Caro"],["El Burgues","Facu","Santi"],["Colombraro","Facu","Santi"],["Marian Todo Organizado","Facu","Caro"],["Garzón García","Facu","Caro"],["Cabrales","Facu","Caro"],["Tienda Mi Pañal","Santi","Santi"],["Rey Ferretero","Santi","Santi"],["Riera Golf","Santi","Santi"]].map(a => ({ name: a[0], est: a[1], imp: a[2] }));
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ticks: { nov: { kb: {}, piezas: {} }, dic: { kb: {}, piezas: {} } }, filter: 'Todos', month: 'dic' };
+  }
+  autoDate(cfg, h, a) {
+    const m = cfg.auto[h.id];
+    if (m === ALL) return 'ok';
+    return m ? m[a.name] || null : null;
+  }
+  isOn(cfg, h, a) {
+    if (h.pending) return false;
+    return h.auto ? !!this.autoDate(cfg, h, a) : !!this.state.ticks[this.state.month][h.id][a.name];
+  }
+  isLate(cfg, h, a) {
+    const d = h.auto && !h.pending ? this.autoDate(cfg, h, a) : null;
+    return !!(d && d !== 'ok' && parseInt(d, 10) > h.day);
+  }
+  renderVals() {
+    const st = this.state, cfg = MONTHS[st.month], filter = st.filter, TODAY = cfg.today;
+    let late = 0;
+    const hitos = cfg.hitos.map(h => {
+      const done = ACC.filter(a => this.isOn(cfg, h, a)).length;
+      let status, cls, mk;
+      if (h.pending) { status = 'Cuenta desde diciembre'; cls = 'ke-c-neutral'; mk = 'nx'; }
+      else if (done === ACC.length) { status = 'Cumplido'; cls = 'ke-c-ok'; mk = 'ok'; }
+      else if (h.day < TODAY) { status = 'Atrasado'; cls = 'ke-c-danger'; mk = 'bad'; late++; }
+      else if (h.day === TODAY) { status = 'Vence hoy'; cls = 'ke-c-accent'; mk = 'hoy'; }
+      else { status = 'Faltan ' + (h.day - TODAY) + ' días'; cls = 'ke-c-neutral'; mk = 'nx'; }
+      return { name: h.name, short: h.short, tag: h.tag || (h.auto ? 'automático · Gmail' : 'lo tildan los analistas'), day: String(h.day), col: String(h.day), date: h.day + '/' + cfg.m, done: done, total: ACC.length, status: status, cls: cls, mk: mk };
+    });
+    const names = ['Todos', 'Camila', 'Sebas', 'Facu', 'Santi', 'Caro'];
+    const filters = names.map(n => ({ name: n, cls: filter === n ? 'on' : '', on: filter === n, fn: () => this.setState({ filter: n }) }));
+    const months = [['nov', 'Noviembre'], ['dic', 'Diciembre']].map(m => ({ label: m[1], on: st.month === m[0], cls: st.month === m[0] ? 'on' : '', fn: () => this.setState({ month: m[0] }) }));
+    const list = ACC.filter(a => filter === 'Todos' || a.est === filter || a.imp === filter);
+    const rows = list.map(a => ({
+      name: a.name, est: a.est, imp: a.imp,
+      cells: cfg.hitos.map(h => {
+        const on = this.isOn(cfg, h, a), lt = this.isLate(cfg, h, a), d = h.auto ? this.autoDate(cfg, h, a) : null;
+        return { on: on, dis: h.auto, cls: (on ? 'on' : '') + (h.auto ? ' auto' : '') + (lt ? ' lt' : ''),
+          label: h.name + ' · ' + a.name + (h.auto ? (h.pending ? ' · empieza a contar en diciembre' : on ? (d === 'ok' ? ' · confirmado: enviado' : ' · mail detectado el ' + d + (lt ? ' (fuera de plazo)' : '')) : ' · sin mail detectado') : ''),
+          fn: () => {
+            if (h.auto) return;
+            const t = Object.assign({}, this.state.ticks), mm = Object.assign({}, t[st.month]);
+            mm[h.id] = Object.assign({}, mm[h.id]);
+            if (mm[h.id][a.name]) delete mm[h.id][a.name]; else mm[h.id][a.name] = true;
+            t[st.month] = mm; this.setState({ ticks: t });
+          } };
+      })
+    }));
+    const foot = cfg.hitos.map(h => h.pending ? '—' : list.filter(a => this.isOn(cfg, h, a)).length + ' / ' + list.length);
+    const weeks = cfg.weeks.map(w => ({ col: w[0], label: w[1] }));
+    return { hitos: hitos, filters: filters, months: months, rows: rows, foot: foot, weeks: weeks, today: String(TODAY), title: cfg.title, sub: cfg.sub, kpi: { late: late } };
+  }
+}
+
+</script>
+</body>
+</html>

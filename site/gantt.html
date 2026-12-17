@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gantt mensual | Hub Paid Media</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ke.css">
+<style>
+.cal{min-width:900px}
+.tl{display:grid;grid-template-columns:240px 1fr;border-bottom:1px solid rgba(230,230,230,.05)}
+.tl .lab{padding:12px 18px;font-size:13px;border-right:1px solid var(--ke-border)}
+.tl .lab small{display:block;color:var(--ke-muted);font-size:11px}
+.days{position:relative;display:grid;align-items:center;min-height:52px}
+.wk{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);padding:10px 0;text-align:center;border-left:1px solid var(--ke-border);grid-row:1}
+.wkend{grid-row:1;align-self:stretch;background:rgba(255,255,255,.02)}
+.today{grid-row:1;border-left:2px solid var(--ke-orange);align-self:stretch;justify-self:center;width:0;z-index:1}
+.mk{grid-row:1;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:0 1px;z-index:2}
+.mk.ok{background:var(--ke-green);color:#191919}.mk.bad{background:var(--ke-bad);color:#191919}.mk.hoy{background:var(--ke-orange);color:#191919}.mk.nx{background:#3a3a3a;color:var(--ke-text)}
+.cell{width:34px;height:34px;border-radius:8px;border:1px solid rgba(230,230,230,.15);background:#262626;color:transparent;font-size:15px;font-weight:700}
+.cell.on{background:rgba(77,204,128,.18);border-color:var(--ke-green);color:var(--ke-green)}
+.cell:not(:disabled):hover{border-color:var(--ke-orange)}
+.cell:disabled{cursor:default}
+.cell.on.lt{background:rgba(255,216,138,.16);border-color:var(--ke-warn);color:var(--ke-warn)}
+.cell.pend{border-style:dashed;opacity:.5}
+.hsub{font-weight:400;letter-spacing:0;text-transform:none;font-size:10px;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ke-muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px;border:1px solid}
+</style>
+</head>
+<body>
+<main class="ke-wrap">
+  <div class="banner">VISTA PREVIA · Las celdas manuales se guardan solo en este navegador. Las automáticas vienen de las detecciones de Gmail del prototipo.</div>
+  <div class="ke-pg-header"><div><div class="ke-eyebrow">Cronograma · Paid Media</div><h1 class="ke-pg-title">GANTT<br><span id="title"></span></h1><div class="ke-pg-sub" id="sub"></div></div>
+    <div class="ke-pg-stat"><div class="ke-pg-stat-val" id="late"></div><div class="ke-pg-stat-lbl">hitos atrasados</div></div></div>
+  <div class="mtabs" id="months" role="group" aria-label="Mes"></div>
+  <div class="ke-grid-auto" id="hitos"></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Calendario del mes</span></div>
+  <div class="ke-block scroll"><div class="ke-block-top"></div><div class="cal" id="cal"></div></div>
+
+  <div class="ke-sec-head"><div class="ke-sec-line"></div><span class="ke-sec-label">Cumplimiento por cuenta</span><div class="fl" id="filters" role="group" aria-label="Filtrar por persona"></div></div>
+  <div class="ke-block scroll"><div class="ke-block-top"></div><table class="ke-t" id="mx" style="min-width:720px"></table></div>
+  <div class="legend"><span><i style="background:rgba(77,204,128,.18);border-color:var(--ke-green)"></i>Hecho</span><span><i style="background:rgba(255,216,138,.16);border-color:var(--ke-warn)"></i>Hecho fuera de plazo</span><span><i style="background:#262626;border-color:rgba(230,230,230,.15)"></i>Pendiente</span><span>Las columnas automáticas no se tildan a mano: pasá el mouse para ver la fecha del mail detectado.</span></div>
+  <div class="ke-pg-sub sm">La carga del KB Status vence el día 1 y la tildan los analistas. Los reportes vencen el día 10 y se detectan en Gmail (cuentan desde diciembre). El media plan vence el 25 y se detecta con el asunto «Media Plan + mes + cliente». El pedido de piezas vence el 27 y lo tildan los analistas.</div>
+</main>
+<script src="js/data-raw.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  const K = KE; K.chrome('gantt.html');
+  const today = K.todayISO(), keys = Object.keys(K.MONTHS).sort();
+  const st = { month: K.MONTHS[K.monthKey(today)] ? K.monthKey(today) : keys[keys.length - 1], filter: 'Todos' };
+  const $ = (id) => document.getElementById(id);
+
+  function render() {
+    const mk = st.month, g = K.gantt(mk, today), nDays = K.daysIn(mk);
+    const isCur = K.monthKey(today) === mk;
+    $('title').textContent = K.monthLabel(mk).toUpperCase();
+    $('sub').textContent = 'Cada hito tiene su fecha. Cada analista tilda sus cuentas. El estado del hito se calcula solo. ' + (isCur ? 'Mes en curso, hoy es ' + K.fmtDM(today) + '.' : g.todayDay === 99 ? 'Mes cerrado.' : 'Mes próximo.');
+    $('late').textContent = g.late;
+    $('months').innerHTML = keys.map((k) => '<button class="mt' + (k === mk ? ' on' : '') + '" aria-pressed="' + (k === mk) + '" data-m="' + k + '">' + K.monthLabel(k) + '</button>').join('');
+
+    $('hitos').innerHTML = g.hitos.map((h) => '<div class="ke-kc' + (h.cls === 'ke-c-danger' ? ' r' : h.cls === 'ke-c-ok' ? ' g' : '') + '"><div class="ke-kl">Vence el ' + h.day + '/' + Number(mk.slice(5)) + '</div>' +
+      '<div class="ke-kv w" style="font-size:22px;line-height:1.15">' + h.name + '</div>' +
+      '<div class="ke-ks">' + (h.pending ? '—' : h.done + ' de ' + K.ACCOUNTS.length + ' cuentas') + ' · <span class="ke-chip ' + h.cls + '">' + h.status + '</span></div>' +
+      '<div class="ke-ks">' + (h.auto ? 'automático · Gmail' + (h.lateN ? ' · ' + h.lateN + ' fuera de plazo' : '') : 'lo tildan los analistas') + '</div></div>').join('');
+
+    // Calendario: columnas = días reales del mes, semanas lunes a domingo
+    const cols = 'grid-template-columns:repeat(' + nDays + ',minmax(0,1fr))';
+    let weeks = '', start = 1;
+    for (let d = 1; d <= nDays; d++) {
+      const w = K.weekday(mk + '-' + K.pad(d));
+      if (w === 0 || d === nDays) { weeks += '<div class="wk" style="grid-column:' + start + ' / ' + (d + 1) + '">' + (d - start >= 2 ? start + '–' + d : d === start ? d : start + '–' + d) + '</div>'; start = d + 1; }
+    }
+    let shade = '';
+    for (let d = 1; d <= nDays; d++) { const w = K.weekday(mk + '-' + K.pad(d)); if (w === 0 || w === 6) shade += '<div class="wkend" style="grid-column:' + d + '"></div>'; }
+    const todayLine = isCur ? '<div class="today" style="grid-column:' + Number(today.slice(8)) + '" title="Hoy"></div>' : '';
+    $('cal').innerHTML = '<div class="tl"><div class="lab" style="padding-top:16px">Hito</div><div class="days" style="' + cols + '">' + weeks + '</div></div>' +
+      g.hitos.map((h) => '<div class="tl"><div class="lab">' + h.name + '<small>' + h.status + '</small></div><div class="days" style="' + cols + '">' + shade + todayLine +
+        '<div class="mk ' + h.mark + '" style="grid-column:' + h.day + '">' + h.day + '</div></div></div>').join('');
+
+    // Matriz
+    const names = ['Todos'].concat(K.ANALYSTS);
+    $('filters').innerHTML = names.map((n) => '<button class="fb' + (st.filter === n ? ' on' : '') + '" aria-pressed="' + (st.filter === n) + '" data-f="' + n + '">' + n + '</button>').join('');
+    const idx = K.ACCOUNTS.map((a, i) => i).filter((i) => st.filter === 'Todos' || K.ACCOUNTS[i].est === st.filter || K.ACCOUNTS[i].imp === st.filter);
+    const head = '<thead><tr><th>Cuenta</th><th>Estrategia · Implementación</th>' + g.hitos.map((h) => '<th class="c">' + h.short + '<span class="hsub">' + (h.auto ? 'automático' : 'manual') + '</span></th>').join('') + '</tr></thead>';
+    const body = idx.map((i) => {
+      const a = K.ACCOUNTS[i];
+      return '<tr><td style="font-weight:600">' + K.esc(a.n) + '</td><td class="mu">' + a.est + ' · ' + a.imp + '</td>' + g.hitos.map((h, hi) => {
+        const c = h.cells[i];
+        const lab = h.name + ' · ' + a.n + (h.auto ? (c.pending ? ' · empieza a contar en diciembre' : c.on ? (c.manual ? ' · ' + c.note : ' · mail detectado el ' + K.fmtDM(c.date) + (c.late ? ' (fuera de plazo)' : '')) : ' · sin mail detectado') : (c.on ? ' · hecho' : ' · pendiente'));
+        return '<td class="c"><button class="cell' + (c.on ? ' on' : '') + (c.late ? ' lt' : '') + (c.pending ? ' pend' : '') + '"' + (h.auto ? ' disabled' : ' data-h="' + h.id + '" data-a="' + K.esc(a.n) + '"') + ' aria-pressed="' + !!c.on + '" aria-label="' + K.esc(lab) + '" title="' + K.esc(lab) + '">✓</button></td>';
+      }).join('') + '</tr>';
+    }).join('');
+    const foot = '<tfoot><tr><td>Total</td><td></td>' + g.hitos.map((h) => '<td class="c">' + (h.pending ? '—' : idx.filter((i) => h.cells[i].on).length + ' / ' + idx.length) + '</td>').join('') + '</tr></tfoot>';
+    $('mx').innerHTML = head + '<tbody>' + body + '</tbody>' + foot;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) { st.month = b.dataset.m; render(); }
+    else if (b.dataset.f) { st.filter = b.dataset.f; render(); }
+    else if (b.dataset.h) {
+      const t = K.readTicks(), m = t[st.month] = t[st.month] || {}, h = m[b.dataset.h] = m[b.dataset.h] || {};
+      if (h[b.dataset.a]) delete h[b.dataset.a]; else h[b.dataset.a] = new Date().toISOString();
+      K.writeTicks(t); render();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
